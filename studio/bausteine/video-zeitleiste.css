@@ -1,0 +1,48 @@
+/* Baustein „videoschnitt“ – Zeitleiste zum Zuschneiden (seit 1.5.0): Griffe für Anfang und Ende, markierter Bereich dazwischen.
+   Farben aus dem Baustein design (--ds-…). Der Rand links und rechts lässt Platz für die Griffe.
+   Ab 1.5.1 schmaler (Mario, Imagiclique 1.0.281): Leiste 28 statt 48 hoch, Griffe sichtbar 36 hoch, durch einen unsichtbaren Rand
+   (::before) aber weiter mindestens 44 × 44 zu greifen. Mit „Größe der Knöpfe: Groß“ (data-knoepfe=gross, Baustein menue) so hoch wie bisher. */
+.vz-spur { padding: 6px 30px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.vz-bahn { position: relative; height: 28px; border-radius: var(--ds-radius-klein, 8px); border: 1px solid var(--ds-linie, #ccc);
+  background: repeating-linear-gradient(90deg, var(--ds-linie, #ccc) 0 2px, transparent 2px 14px), var(--ds-flaeche, #fff); }
+.vz-auswahl { position: absolute; top: -1px; bottom: -1px; cursor: grab; touch-action: pan-y;
+  background: color-mix(in srgb, var(--ds-akzent, #4338ca) 22%, transparent);
+  border-top: 3px solid var(--ds-akzent, #4338ca); border-bottom: 3px solid var(--ds-akzent, #4338ca); }
+.vz-griff { position: absolute; top: -4px; bottom: -4px; width: 26px; cursor: ew-resize; touch-action: pan-y; z-index: 1;
+  background: var(--ds-akzent, #4338ca); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+.vz-griff-a { margin-left: -26px; border-radius: 8px 3px 3px 8px; }
+.vz-griff-b { margin-left: 0; border-radius: 3px 8px 8px 3px; }
+.vz-griff::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 14px; margin: -7px 0 0 -1.5px; border-radius: 2px;
+  background: var(--ds-akzent-text, #fff); }
+.vz-griff::before { content: ""; position: absolute; left: -9px; right: -9px; top: -4px; bottom: -4px; }   /* Greiffläche 44 × 44 */
+:root[data-knoepfe=gross] .vz-bahn { height: 48px; }
+:root[data-knoepfe=gross] .vz-griff { top: -6px; bottom: -6px; }
+:root[data-knoepfe=gross] .vz-griff::after { height: 18px; margin-top: -9px; }
+:root[data-knoepfe=gross] .vz-griff::before { top: 0; bottom: 0; }
+.vz-griff:focus-visible { outline: 3px solid var(--ds-akzent2, var(--ds-akzent, #4338ca)); outline-offset: 2px; }
+.vz-griff.vz-zieht, .vz-auswahl.vz-zieht { filter: brightness(1.1); cursor: grabbing; }
+/* ab 1.6.0: Abspielmarke mit Zeit (marke(t)); darüber Platz für die Zeit */
+.vz-spur.vz-mit-marke { padding-top: 28px; }
+.vz-marke { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; pointer-events: none; z-index: 2;
+  background: var(--ds-text, #1a1a1a); box-shadow: 0 0 0 1px var(--ds-flaeche, #fff); }
+.vz-marke[hidden] { display: none; }
+.vz-marke-zeit { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; padding: 0 5px; border-radius: 6px;
+  font: 600 12px/18px system-ui, sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums;
+  background: var(--ds-text, #1a1a1a); color: var(--ds-flaeche, #fff); }
+.vz-marke-zeit.vz-links { left: 0; transform: none; }
+.vz-marke-zeit.vz-rechts { left: auto; right: 0; transform: none; }
+/* ab 1.7.0: Filmstreifen (bild(t)) und Zoom (zoom) */
+.vz-bahn.vz-mit-film { background: var(--ds-linie, #ccc); }
+.vz-bahn.vz-mit-film .vz-auswahl { background: transparent; }
+.vz-film { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.vz-film-bild { display: block; width: 100%; height: 100%; }
+.vz-film-aus { position: absolute; top: 0; bottom: 0; box-shadow: 0 0 0 9999px color-mix(in srgb, var(--ds-flaeche, #fff) 62%, transparent); }
+.vz-griff.vz-draussen { opacity: .5; }
+.vz-spur.vz-gezoomt .vz-bahn { border-left-style: dashed; border-right-style: dashed; }
+.vz-spur.vz-schiebt { cursor: grabbing; }
+.vz-zoom { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.vz-zoom-knopf { min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: var(--ds-radius-klein, 8px); border: 1px solid var(--ds-linie, #ccc);
+  background: var(--ds-flaeche, #fff); color: var(--ds-text, #1a1a1a); font: 600 22px/1 system-ui, sans-serif; cursor: pointer; }
+.vz-zoom-knopf:disabled { opacity: .4; cursor: default; }
+.vz-zoom-knopf:focus-visible { outline: 3px solid var(--ds-akzent2, var(--ds-akzent, #4338ca)); outline-offset: 2px; }
+.vz-zoom-text { font: 13px/1.2 system-ui, sans-serif; color: var(--ds-text2, #555); font-variant-numeric: tabular-nums; white-space: nowrap; }

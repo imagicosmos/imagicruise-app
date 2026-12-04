@@ -1,0 +1,95 @@
+/* Baustein „gestalten“ – Aussehen der Einstellungen eines Statusbilds. Quelle: Repo imagicosmos/bausteine, gestalten/gestalten.css.
+   In den Apps eine Kopie: NICHT VON HAND ÄNDERN. Farben aus dem Baustein design (--ds-…), jeder Knopf mindestens 44 Punkte.
+   Maße und Aussehen wie „Bearbeiten“ in Imagiclique (dort label, .seg/.btn, .hint, .strip, .tiles, .sw, .fontpick, .thumb), damit beide gleich aussehen.
+   Am PC (Klasse .af-pc des Bausteins arbeitsflaeche) brechen die Streifen um, statt zu rollen. */
+.gs-teil{ margin:0 0 14px; font-family:var(--ds-schrift, system-ui, sans-serif); color:var(--ds-text, #222); }
+.gs-teil:last-child{ margin-bottom:0; }
+.gs-titel{ font-size:12.5px; font-weight:400; color:var(--ds-leise, #666); margin:0 0 6px; }
+.gs-titel b{ color:inherit; font-weight:inherit; }
+.gs-hinweis{ font-size:12px; line-height:1.4; color:var(--ds-leise, #666); margin:6px 0 0; }
+.gs-hinweis:empty{ display:none; }
+
+/* waagrechter Streifen: rollt in sich, ohne Rollbalken */
+.gs-streifen{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:0 var(--gs-rand, 0px) 2px; margin:0 calc(-1 * var(--gs-rand, 0px));
+  scroll-padding-inline:var(--gs-rand, 0px); scroll-snap-type:x proximity; }
+/* --gs-rand (Angabe rand, 1.1.0): Streifen rollt am Handy bis an den Bildschirmrand, wie .strip in Imagiclique (margin -14, padding 14) */
+.gs-streifen::-webkit-scrollbar{ display:none; }
+.gs-streifen > *{ flex:none; scroll-snap-align:start; }
+.af-pc .gs-streifen{ flex-wrap:wrap; overflow:visible; margin:0; padding:0 0 2px; }
+
+/* Knöpfe in Umschaltern und Reitern */
+/* Umschalter wie .seg in Imagiclique: gleich breite Spalten; Reiter wie .chips */
+.gs-umschalter{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:8px; }
+.gs-reiter{ display:flex; flex-wrap:wrap; gap:8px; }
+.gs-knopf{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; padding:11px 10px; box-sizing:border-box;
+  border-radius:var(--ds-radius-klein, 9px); border:1px solid var(--ds-linie, #ddd); background:var(--ds-flaeche2, #eceef2); color:var(--ds-text, #222);
+  font:inherit; font-size:14px; line-height:1.2; text-align:center; overflow-wrap:anywhere; cursor:pointer; }
+.gs-umschalter .gs-knopf{ min-width:0; }
+.gs-reiter .gs-knopf{ padding:6px 14px; font-size:13.5px; }
+.gs-knopf.gs-an{ background:var(--ds-akzent-zart, #eef); border-color:var(--ds-akzent, #4338ca); color:var(--ds-akzent2, #3730a3); font-weight:600; }
+:root[data-knoepfe=gross] .gs-umschalter{ grid-auto-columns:minmax(min-content, 1fr); }   /* wie Imagiclique: bei „Groß“ bleiben Wörter ganz */
+.gs-knopf:disabled{ opacity:.45; cursor:default; }
+.gs-knopf.gs-gesperrt{ color:var(--ds-leise, #666); }   /* Logo „Ausblenden 🔒“: antippbar, sagt beim Tippen die restlichen Tage */
+
+/* Vorlagen als Bildchen */
+/* Maße genau wie die Vorlagen in Imagiclique (.tiles): Kachel 62 breit, Bildchen 58 × 103, Abstand 8, Name 11 px */
+.gs-vorlage{ display:flex; flex-direction:column; align-items:center; gap:4px; min-width:62px; padding:0; border:0; border-radius:var(--ds-radius-klein, 8px);
+  background:none; color:var(--ds-leise, #666); font:inherit; font-size:11px; line-height:1.2; text-align:center; -webkit-hyphens:manual; hyphens:manual; cursor:pointer; }
+.gs-vorlage canvas{ display:block; border-radius:8px; border:2px solid var(--ds-linie, #ddd); background:#000; }
+.gs-vorlage.gs-an{ color:var(--ds-text, #222); font-weight:600; }
+.gs-vorlage.gs-an canvas{ border-color:var(--ds-akzent, #4338ca); }
+.gs-vorlage.gs-gesperrt{ opacity:.4; cursor:default; }
+.gs-vorlagen .gs-streifen{ gap:8px; }
+.gs-vorlage span{ white-space:nowrap; }
+/* Name mit weicher Trennung (&shy;, 1.1.0): darf an der Trennstelle umbrechen, die Kachel bleibt 62 breit (wie .tiles in Imagiclique) */
+.gs-vorlage.gs-trennbar{ width:min-content; }
+.gs-vorlage.gs-trennbar span{ white-space:normal; }   /* bei großer Schrift wird die Kachel breiter, statt mitten im Wort zu trennen (bei 100 % genau 62 wie in Imagiclique) */
+
+/* Farben und Anlass */
+/* wie .sw in Imagiclique (dort 40, hier wegen der 44-Punkte-Regel 44) */
+.gs-farben{ display:flex; flex-wrap:wrap; gap:10px; }
+.gs-farbe{ box-sizing:border-box; background-origin:border-box; width:44px; height:44px; flex:none; border-radius:50%; border:3px solid transparent; padding:0; font-size:17px; line-height:1; color:#fff; cursor:pointer; }
+.gs-farbe.gs-an{ border-color:var(--ds-text, #222); }
+.gs-farbe.gs-mehr{ background:var(--ds-flaeche2, #eceef2); border:2px dashed var(--ds-linie, #ddd); color:var(--ds-text, #222); font-size:22px; }
+
+/* Schrift */
+/* wie .fontpick in Imagiclique */
+.gs-schrift{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:96px; min-height:66px; padding:6px 10px; box-sizing:border-box;
+  border-radius:var(--ds-radius-klein, 9px); border:1px solid var(--ds-linie, #ddd); background:var(--ds-flaeche2, #eceef2); color:var(--ds-text, #222); cursor:pointer; }
+/* 1.1.1: min-height statt height und flex:none, sonst schneidet große Systemschrift (150 % am Handy) die Probe oben und unten ab */
+.gs-schrift b{ flex:none; font-size:24px; line-height:1.1; font-weight:inherit; white-space:nowrap; max-width:9rem; overflow:hidden; overflow:clip visible; text-overflow:ellipsis; }   /* nur seitlich kappen (… bei langen Titeln), Ober- und Unterlängen bleiben ganz */
+.gs-schrift small{ flex:none; font:500 11px var(--ds-schrift, system-ui, sans-serif); color:var(--ds-leise, #666); white-space:nowrap; }
+.gs-schrift.gs-an{ border-color:var(--ds-akzent, #4338ca); background:var(--ds-akzent-zart, #eef); color:var(--ds-akzent2, #3730a3); }
+.gs-schrift.gs-an small{ color:var(--ds-akzent2, #3730a3); }
+
+/* Fotoreihe */
+/* wie .gthumbs .thumb in Imagiclique: 76 × 76, Ecken 14, gewählt mit Rand in der Akzentfarbe, Nummer unten links */
+.gs-fotos{ display:flex; flex-wrap:wrap; gap:8px; }
+.gs-foto{ position:relative; width:76px; height:76px; padding:0; box-sizing:border-box; border-radius:14px; border:1px solid var(--ds-linie, #ddd); overflow:hidden;
+  background:var(--ds-flaeche, #fff); cursor:pointer; touch-action:pan-y; -webkit-touch-callout:none; user-select:none; }
+.gs-foto img{ width:100%; height:100%; object-fit:cover; display:block; opacity:.5; pointer-events:none; }
+.gs-foto.gs-an{ outline:4px solid var(--ds-akzent, #4338ca); outline-offset:-1px; }
+.gs-foto.gs-an img{ opacity:1; }
+.gs-nr{ position:absolute; left:6px; bottom:6px; min-width:22px; height:22px; padding:0 6px; box-sizing:border-box; border-radius:11px;
+  background:#000b; color:#fff; font:600 12px/22px var(--ds-schrift, system-ui, sans-serif); text-align:center; }
+.gs-nr:empty{ display:none; }
+.gs-foto.gs-zieht{ transform:scale(1.08); box-shadow:var(--ds-schatten-gross, 0 6px 18px rgba(0,0,0,.3)); z-index:1; touch-action:none; }
+.gs-meldung{ color:var(--ds-warn, #a15c00); }
+
+/* Texte (ohne Baustein textfeld; mit ihm gilt dessen Aussehen) */
+.gs-feld{ margin-bottom:.75rem; }
+.gs-feld:last-child{ margin-bottom:0; }
+.gs-feldname{ display:block; font-size:12.5px; color:var(--ds-leise, #666); margin-bottom:6px; }
+.gs-feldname[hidden]{ display:none; }
+.gs-eingabe{ display:block; box-sizing:border-box; width:100%; min-height:44px; padding:.5rem .6rem; font:inherit; color:inherit;
+  border:1px solid var(--ds-feldrand, #bbb); border-radius:var(--ds-radius-klein, 8px); background:var(--ds-flaeche, #fff); }
+textarea.gs-eingabe{ resize:vertical; }
+
+/* Sticker */
+.gs-kacheln{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.gs-kachel{ width:3.6rem; height:3.6rem; min-width:44px; min-height:44px; padding:0; border-radius:var(--ds-radius-klein, 8px);
+  border:1px solid var(--ds-linie, #ddd); background:var(--ds-flaeche, #fff); cursor:pointer; }
+.gs-kachel canvas{ width:100%; height:100%; display:block; }
+.gs-kachel:disabled{ opacity:.4; cursor:default; }
+
+.gs-teil button:focus-visible{ outline:3px solid var(--ds-akzent, #4338ca); outline-offset:2px; }

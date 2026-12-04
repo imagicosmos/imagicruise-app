@@ -1,0 +1,27 @@
+/* Baustein „bewertung“ – Gestaltung der Sterne-Leiste. Quelle: Repo imagicosmos/bausteine, bewertung/bewertung.css.
+   In den Apps eine Kopie: NICHT VON HAND ÄNDERN. Farben kommen vom Baustein „design“ (--ds-…), nur das Gold der Sterne ist fest (hell dunkler, dunkel heller, damit es lesbar bleibt); die Werte hinter dem Komma
+   gelten nur ohne „design“. Eigene Farben setzt die App in ihrem Stylesheet: .bw-leiste{ --bw-stern:#b45309; } */
+.bw-leiste{
+  --bw-stern:#b45309; --bw-aus:var(--ds-leise, #6b7280); --bw-weg:var(--ds-fehler, #b91c1c);
+  --bw-flaeche:var(--ds-flaeche, #ffffff); --bw-text:var(--ds-text, #15182c);
+  display:inline-flex; align-items:center; gap:2px; flex-wrap:nowrap; font-variant-emoji:text;
+}
+:root[data-theme=dark] .bw-leiste{ --bw-stern:#fbbf24; }
+.bw-leiste button{
+  font:inherit; cursor:pointer; min-width:44px; min-height:44px; padding:0 4px; border:0; border-radius:var(--ds-radius-klein, 8px);
+  background:transparent; color:var(--bw-aus); font-size:1.7rem; line-height:1; -webkit-tap-highlight-color:transparent;
+}
+.bw-leiste .bw-stern.bw-an{ color:var(--bw-stern); }
+.bw-leiste .bw-weg{ font-size:1.25rem; font-weight:700; margin-left:6px; border:1px solid var(--bw-aus); }
+.bw-leiste .bw-weg.bw-an{ background:var(--bw-weg); border-color:var(--bw-weg); color:var(--bw-flaeche); }
+.bw-leiste.bw-abgelehnt .bw-stern{ opacity:.5; }
+.bw-leiste button:focus-visible{ outline:3px solid var(--ds-akzent, #4338ca); outline-offset:1px; }
+@media (hover:hover){ .bw-leiste button:hover{ background:var(--ds-akzent-zart, rgba(67,56,202,.08)); } }
+/* klein: nur anzeigen (z. B. in Listen) */
+.bw-klein{ gap:0; font-size:.9rem; line-height:1; }
+.bw-klein span{ color:var(--bw-aus); }
+.bw-klein .bw-stern.bw-an{ color:var(--bw-stern); }
+.bw-klein .bw-weg{ display:none; margin-left:4px; color:var(--bw-weg); font-weight:700; }
+.bw-klein.bw-abgelehnt .bw-stern{ display:none; }
+.bw-klein.bw-abgelehnt .bw-weg{ display:inline; }
+@media (forced-colors:active){ .bw-leiste .bw-stern.bw-an, .bw-klein .bw-stern.bw-an{ color:Highlight; } }
