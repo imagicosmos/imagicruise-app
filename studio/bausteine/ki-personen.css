@@ -1,0 +1,46 @@
+/* Baustein „ki“ ab 1.4.0 – Aussehen der Vorschau „So geht es an die KI“ (ki-personen.js, vorschau()). Farben aus dem Baustein
+   design (--ds-…), damit Hell und Dunkel von selbst stimmen. Schrift in rem/em, damit große Schrift mitwächst.
+   Knöpfe mindestens 44 × 44 (auch ohne design und am PC).
+   Quelle: Repo imagicosmos/bausteine, ki/ki-personen.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN. */
+.kp-blatt{ width:min(640px, calc(100vw - 16px)); max-width:none; max-height:calc(100dvh - 16px); margin:auto; padding:0; border:0;
+  border-radius:var(--ds-radius, 14px); background:var(--ds-flaeche, #fff); color:var(--ds-text, #16191f);
+  box-shadow:var(--ds-schatten-gross, 0 12px 32px rgba(0,0,0,.28)); font:1rem/1.45 var(--ds-schrift, system-ui, sans-serif); box-sizing:border-box; overflow:hidden; }
+.kp-blatt[open]{ display:flex; flex-direction:column; }
+.kp-blatt::backdrop{ background:rgba(10,12,16,.5); }
+.kp-blatt *, .kp-blatt *::before, .kp-blatt *::after{ box-sizing:border-box; }
+.kp-blatt [hidden]{ display:none !important; }
+.kp-kopf{ display:flex; align-items:center; gap:var(--ds-abstand-2, 8px); padding:10px 10px 10px 16px; border-bottom:1px solid var(--ds-linie, #d9dce3); flex:none; }
+.kp-kopf h2{ flex:1; min-width:0; margin:0; font:700 1.15em/1.25 var(--ds-schrift-titel, inherit); overflow-wrap:anywhere; }
+.kp-inhalt{ display:grid; gap:var(--ds-abstand-3, 12px); padding:var(--ds-abstand-3, 12px) 16px; overflow:auto; min-height:0; flex:1 1 auto; }
+.kp-blatt p{ margin:0; overflow-wrap:anywhere; }
+.kp-leise{ color:var(--ds-leise, #596070); font-size:.9em; }
+.kp-frage{ font-weight:600; }
+.kp-meldung{ font-weight:600; }
+.kp-meldung:empty{ display:none; }
+/* Knöpfe: nie kleiner als 44 × 44, Text bricht um statt abgeschnitten zu werden */
+.kp-blatt button{ min-height:44px; min-width:44px; height:auto; white-space:normal; overflow-wrap:anywhere; text-align:center; font-size:1em; line-height:1.25; }
+.kp-blatt .kp-zu{ flex:none; padding:0 12px; font-size:1.1em; }
+.kp-stufen{ display:grid; gap:var(--ds-abstand-2, 8px); padding:var(--ds-abstand-3, 12px); border-radius:var(--ds-radius-klein, 9px); background:var(--ds-flaeche2, #eceef2); }
+.kp-knoepfe{ display:flex; flex-wrap:wrap; gap:var(--ds-abstand-2, 8px); }
+.kp-knoepfe > button{ flex:1 1 auto; max-width:100%; }
+.kp-stufe[aria-pressed="true"]{ outline:2px solid var(--ds-akzent, #6d28d9); outline-offset:1px; }
+.kp-fuss{ flex:none; padding:10px 16px 14px; border-top:1px solid var(--ds-linie, #d9dce3); }
+/* Fotos als Kacheln; jede Kachel ist ein Knopf (Tippen wechselt die Wahl dieses Fotos) */
+.kp-fotos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 9.5em), 1fr)); gap:var(--ds-abstand-2, 8px); }
+.kp-fotos > li{ min-width:0; display:flex; }
+.kp-blatt .kp-foto{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:stretch; gap:var(--ds-abstand-1, 4px); padding:6px; margin:0;
+  border:1px solid var(--ds-linie, #d9dce3); border-radius:var(--ds-radius-klein, 9px); background:var(--ds-flaeche, #fff); color:inherit; font:inherit; cursor:pointer; text-align:left; }
+.kp-foto:focus-visible{ outline:3px solid var(--ds-akzent, #6d28d9); outline-offset:2px; }
+.kp-foto:active{ filter:var(--ds-druck, brightness(.94)); }
+.kp-foto:disabled{ cursor:default; opacity:.75; }
+.kp-rahmen{ display:flex; align-items:center; justify-content:center; aspect-ratio:4 / 3; border-radius:6px; overflow:hidden; background:var(--ds-flaeche2, #eceef2); }
+.kp-bild{ display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+.kp-weg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%;
+  background:repeating-linear-gradient(135deg, var(--ds-flaeche2, #eceef2) 0 10px, var(--ds-grund, #f4f5f7) 10px 20px); }
+.kp-weg-zeichen{ font-size:2em; line-height:1; }
+.kp-was{ font-weight:600; font-size:.95em; line-height:1.3; overflow-wrap:anywhere; }
+.kp-tipp{ color:var(--ds-leise, #596070); font-size:.85em; line-height:1.3; overflow-wrap:anywhere; }
+.kp-weglassen{ border-style:dashed; }
+.kp-weglassen .kp-was{ color:var(--ds-warn, #92400e); }
+.kp-verpixeln .kp-was{ color:var(--ds-ok, #15803d); }
+.kp-gewaehlt{ border-color:var(--ds-akzent, #6d28d9); border-width:2px; }

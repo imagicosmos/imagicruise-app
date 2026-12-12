@@ -1,0 +1,46 @@
+/* Baustein „ortsinfo“ ab 1.2.0 – Aussehen des Blatts „📍 Infos zum Ort“ (blatt()). Farben aus dem Baustein design (--ds-…),
+   damit Hell und Dunkel von selbst stimmen. Schrift in rem/em, damit große Schrift mitwächst und nichts abschneidet.
+   Knöpfe mindestens 44 × 44 (auch ohne design und am PC).
+   Quelle: Repo imagicosmos/bausteine, ortsinfo/orts-info.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN. */
+.oi-blatt{ width:min(560px, calc(100vw - 16px)); max-width:none; max-height:calc(100dvh - 16px); margin:auto; padding:0; border:0;
+  border-radius:var(--ds-radius, 14px); background:var(--ds-flaeche, #fff); color:var(--ds-text, #16191f);
+  box-shadow:var(--ds-schatten-gross, 0 12px 32px rgba(0,0,0,.28)); font:1rem/1.45 var(--ds-schrift, system-ui, sans-serif); box-sizing:border-box; overflow:hidden; }
+.oi-blatt[open]{ display:flex; flex-direction:column; }
+.oi-blatt::backdrop{ background:rgba(10,12,16,.5); }
+.oi-blatt *, .oi-blatt *::before, .oi-blatt *::after{ box-sizing:border-box; }
+.oi-blatt [hidden]{ display:none !important; }
+.oi-kopf{ display:flex; align-items:center; gap:var(--ds-abstand-2, 8px); padding:10px 10px 10px 16px; border-bottom:1px solid var(--ds-linie, #d9dce3); flex:none; }
+.oi-kopf h2{ flex:1; min-width:0; margin:0; font:700 1.15em/1.25 var(--ds-schrift-titel, inherit); overflow-wrap:anywhere; }
+.oi-inhalt{ display:grid; gap:var(--ds-abstand-3, 12px); padding:var(--ds-abstand-3, 12px) 16px var(--ds-abstand-4, 16px); overflow:auto; min-height:0; }
+.oi-blatt p{ margin:0; overflow-wrap:anywhere; }
+.oi-leise{ color:var(--ds-leise, #596070); font-size:.9em; }
+/* Knöpfe: nie kleiner als 44 × 44, Text bricht um statt abgeschnitten zu werden */
+.oi-blatt button{ min-height:44px; min-width:44px; height:auto; white-space:normal; overflow-wrap:anywhere; text-align:center; font-size:1em; line-height:1.25; }
+.oi-blatt .oi-zu{ flex:none; padding:0 12px; font-size:1.1em; }
+.oi-knoepfe{ display:flex; flex-wrap:wrap; gap:var(--ds-abstand-2, 8px); }
+.oi-knoepfe > button{ flex:1 1 auto; max-width:100%; }
+.oi-frage{ display:grid; gap:var(--ds-abstand-3, 12px); padding:var(--ds-abstand-3, 12px); border-radius:var(--ds-radius-klein, 9px);
+  background:var(--ds-flaeche2, #eceef2); }
+.oi-wege{ display:grid; gap:var(--ds-abstand-3, 12px); }
+.oi-suche{ display:grid; gap:var(--ds-abstand-1, 4px); margin:0; }
+.oi-suche .oi-leise{ margin-top:-2px; }
+.oi-suche label{ font-weight:600; }
+.oi-zeile{ display:flex; flex-wrap:wrap; gap:var(--ds-abstand-2, 8px); }
+.oi-zeile input{ flex:1 1 10em; min-width:0; min-height:44px; padding:9px 12px; font:inherit; color:inherit; background:var(--ds-flaeche, #fff);
+  border:1px solid var(--ds-feldrand, #b4b9c4); border-radius:var(--ds-radius-klein, 9px); }
+.oi-zeile input:focus{ outline:2px solid var(--ds-akzent, #6d28d9); outline-offset:0; border-color:var(--ds-akzent, #6d28d9); }
+.oi-zeile button{ flex:0 1 auto; }
+.oi-meldung:empty, .oi-meldung-text:empty{ display:none; }
+.oi-meldung{ color:var(--ds-text2, #3a3f4b); }
+.oi-meldung:focus{ outline:none; }   /* Fokus nur geparkt (nach Enter im Suchfeld), kein Bedienteil */
+.oi-ansage{ font-weight:600; }
+.oi-meldung.oi-fehler{ padding:10px 12px; border-radius:var(--ds-radius-klein, 9px); background:var(--ds-warn-zart, #fdf3e3); color:var(--ds-text, #16191f);
+  border:1px solid var(--ds-warn, #92400e); }
+.oi-meldung.oi-ok{ color:var(--ds-ok, #15803d); }
+.oi-liste{ list-style:none; margin:0; padding:0; display:grid; gap:var(--ds-abstand-2, 8px); }
+.oi-liste:empty{ display:none; }
+.oi-eintrag{ display:grid; gap:var(--ds-abstand-1, 4px); padding:11px 12px; border:1px solid var(--ds-linie, #d9dce3); border-radius:var(--ds-radius-klein, 9px);
+  background:var(--ds-flaeche, #fff); }
+.oi-eintrag h3{ margin:0; font-size:1.05em; line-height:1.3; overflow-wrap:anywhere; }
+.oi-text{ line-height:1.45; }
+.oi-eintrag .oi-knoepfe{ margin-top:var(--ds-abstand-1, 4px); }

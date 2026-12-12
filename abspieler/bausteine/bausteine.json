@@ -1,0 +1,21 @@
+{
+  "hinweis": "Kopien aus dem Repo imagicosmos/bausteine. Nicht von Hand ändern; prüfen mit: node pruefen.js",
+  "bausteine": {
+    "krypto": {
+      "version": "1.0.0",
+      "hauptdatei": "krypto.js",
+      "beschreibung": "Verschlüsselung mit Passwort (Verfahren aus Imagichron: PBKDF2 und AES-GCM, Slots mit Rolle), Laden ohne Server per <script>, Passwortfenster",
+      "dateien": {
+        "krypto.js": "ef80cabd3a9a295e3a6926098972f52df76683e6ee314db24cd6930808682a4a",
+        "krypto-fenster.js": "b57d4ae1ff1737fa5e59522cf6e144321525ceb4b447f306ed1673ce9d9b1e48",
+        "krypto-fenster.css": "f402236b6c349909afcad67725d80f8ec71638bbbf8c1c85307cfcb40519d285"
+      }
+    },
+    "_pruefen": {
+      "version": "1.0.0",
+      "dateien": {
+        "pruefen.js": "f57125f0eeacdd25dc85de68b49cf7bfd9947f08fd8eafb9b302b52b6d76a905"
+      }
+    }
+  }
+}

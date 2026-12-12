@@ -1,0 +1,89 @@
+/* Baustein „fotogruppen“ – Aussehen von Fotoauswahl, Ablaufleiste, Fuß, Senden-Liste und Blatt. Quelle: Repo imagicosmos/bausteine,
+   fotogruppen/fotogruppen.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN. Farben aus dem Baustein design (--ds-…).
+   Maße und Aussehen wie in Imagiclique (dort .flow/.gchip, .poolhead, .thumbs/.thumb/.mark, footer, .scard, #sheet, .tag). */
+.fg-ablauf, .fg-auswahl, .fg-fuss, .fg-senden, .fg-blatt{ font-family:var(--ds-schrift, system-ui, sans-serif); color:var(--ds-text, #222); box-sizing:border-box; }
+.fg-ablauf *, .fg-auswahl *, .fg-fuss *, .fg-senden *, .fg-blatt *{ box-sizing:border-box; }
+
+/* Knöpfe wie .btn in Imagiclique */
+.fg-knopf{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; padding:11px 10px; border-radius:var(--ds-radius-klein, 9px);
+  border:1px solid var(--ds-linie, #ddd); background:var(--ds-flaeche2, #eceef2); color:var(--ds-text, #222); font:inherit; font-size:14px; line-height:1.2; text-align:center; cursor:pointer; }
+.fg-knopf:disabled{ opacity:.45; cursor:default; }
+.fg-knopf.fg-haupt{ background:var(--ds-akzent, #4338ca); border-color:var(--ds-akzent, #4338ca); color:var(--ds-akzent-text, #fff); font-weight:700; }
+.fg-knopf.fg-gefahr{ color:var(--ds-fehler, #c62828); }
+.fg-knopf.fg-klein{ min-height:36px; padding:5px 12px; font-size:13px; }
+:root[data-knoepfe=gross] .fg-knopf.fg-klein{ min-height:44px; }
+.fg-ablauf button:focus-visible, .fg-auswahl button:focus-visible, .fg-fuss button:focus-visible, .fg-senden button:focus-visible, .fg-blatt button:focus-visible{
+  outline:3px solid var(--ds-akzent, #4338ca); outline-offset:2px; }
+
+/* Ablaufleiste mit den Gruppen */
+.fg-ablauf{ background:var(--ds-flaeche, #fff); border-bottom:1px solid var(--ds-linie, #ddd); padding:2px 14px 8px; }
+.fg-ablauf-reihe{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; min-height:60px; align-items:center; overscroll-behavior-x:contain; }
+.fg-ablauf-reihe::-webkit-scrollbar{ display:none; }
+.fg-leer{ font-size:12px; line-height:1.4; color:var(--ds-leise, #666); }
+.fg-gruppe{ flex:none; display:flex; align-items:center; gap:8px; min-height:44px; background:var(--ds-flaeche2, #eceef2); border:1px solid var(--ds-linie, #ddd); border-radius:12px;
+  padding:5px 10px 5px 5px; text-align:left; font:inherit; font-size:11.5px; color:var(--ds-leise, #666); cursor:pointer; }
+.fg-gruppe canvas{ width:27px; height:48px; border-radius:4px; display:block; flex:none; }
+.fg-gruppe b{ display:block; font-size:13px; color:var(--ds-text, #222); }
+.fg-gruppe.fg-gesendet, .fg-karte.fg-gesendet{ opacity:.62; }
+.fg-gruppe, .fg-karte{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.fg-zieht{ position:relative; z-index:5; opacity:.92 !important; box-shadow:0 8px 24px rgba(0,0,0,.35); transform:scale(1.04); transition:none; }
+.fg-zustand{ display:inline-block; font-size:10.5px; font-weight:700; border-radius:6px; padding:1px 6px; }
+.fg-zustand.fg-fertig{ background:var(--ds-akzent-zart, #eef); color:var(--ds-akzent2, #3730a3); }
+.fg-zustand.fg-gesendet{ background:#3b82f633; color:#3b82f6; }
+.fg-zustand.fg-offen{ background:#d9822b33; color:#d9822b; }
+
+/* Fotoauswahl */
+.fg-kopf{ display:flex; align-items:center; gap:8px; }
+.fg-kopf > div{ flex:1; min-width:0; font-size:15px; }
+.fg-hinweis{ color:var(--ds-leise, #666); font-size:12px; line-height:1.4; }
+.fg-kopf .fg-hinweis{ font-size:13.5px; line-height:1.45; }
+.fg-kopf .fg-knopf[hidden]{ display:none; }
+.fg-raster{ display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px; }
+.fg-foto{ position:relative; aspect-ratio:1; border-radius:14px; overflow:hidden; background:var(--ds-flaeche, #fff); border:1px solid var(--ds-linie, #ddd); padding:0; cursor:pointer; min-width:44px; }
+.fg-foto img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .12s; }
+.fg-foto.fg-belegt img{ filter:grayscale(1) brightness(.45); }
+.fg-foto.fg-an{ outline:4px solid var(--ds-akzent, #4338ca); outline-offset:-1px; }
+.fg-foto.fg-an img{ transform:scale(.9); border-radius:10px; }
+.fg-marke{ position:absolute; top:6px; right:6px; min-width:26px; height:26px; border-radius:13px; border:2px solid #fff; background:#0005; color:#fff;
+  font:700 12px/22px var(--ds-schrift, system-ui, sans-serif); text-align:center; padding:0 5px; pointer-events:none; }
+.fg-marke:empty{ min-width:26px; }
+.fg-foto.fg-an .fg-marke{ background:var(--ds-akzent, #4338ca); border-color:var(--ds-akzent, #4338ca); color:var(--ds-akzent-text, #fff); }
+.fg-foto.fg-belegt .fg-marke{ border-color:transparent; background:#000b; font-size:11px; }
+/* ab 1.1.0: eigene Zeichen und Knöpfe am Foto (zusatz), wie .thumb button / .vidtag in Imagiclique */
+.fg-fotoplatz{ position:relative; min-width:0; }
+.fg-fotoplatz > .fg-foto{ width:100%; display:block; }
+.fg-fotoplatz > button:not(.fg-foto){ position:absolute; top:5px; right:5px; width:28px; height:28px; padding:0; border-radius:50%; border:0;
+  background:#000b; color:#fff; font:600 16px/28px var(--ds-schrift, system-ui, sans-serif); cursor:pointer; z-index:1; }
+.fg-fotoplatz > button.fg-unten{ top:auto; bottom:5px; display:grid; place-items:center; }
+.fg-fotoplatz > button.fg-an{ background:var(--ds-akzent, #4338ca); color:var(--ds-akzent-text, #fff); }
+.fg-fotoplatz.fg-belegt > button:not(.fg-foto){ opacity:.85; }
+:root[data-knoepfe=gross] .fg-fotoplatz > button:not(.fg-foto){ width:44px; height:44px; line-height:44px; }
+.fg-zeichen{ position:absolute; left:6px; bottom:6px; padding:2px 7px; border-radius:10px; background:#000b; color:#fff; font:600 11px/1.4 var(--ds-schrift, system-ui, sans-serif); pointer-events:none; }
+.fg-kopf .fg-eigen[hidden]{ display:none; }
+@media (min-width:600px){ .fg-raster{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); } }
+
+/* Fuß: Senden und „3 Fotos bearbeiten ›“ (wie footer in Imagiclique) */
+.fg-fuss{ display:flex; gap:10px; border-top:1px solid var(--ds-linie, #ddd); background:var(--ds-flaeche, #fff); padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.fg-fuss .fg-knopf{ flex:1; min-width:0; min-height:50px; border-radius:25px; font-size:15px; padding:6px 12px; overflow-wrap:anywhere; }   /* große Schrift: Umbruch im Knopf statt über den Rand */
+.fg-fuss .fg-haupt{ flex:2.2; }
+
+/* Senden-Liste */
+.fg-senden{ display:block; }
+.fg-karte{ display:flex; width:100%; gap:12px; align-items:center; background:var(--ds-flaeche, #fff); border:1px solid var(--ds-linie, #ddd); border-radius:16px; padding:10px; margin-top:10px;
+  font:inherit; text-align:left; color:inherit; cursor:pointer; }
+.fg-karte.fg-an{ border-color:var(--ds-akzent, #4338ca); background:var(--ds-akzent-zart, #eef); opacity:1; }
+.fg-karte canvas{ width:45px; height:80px; border-radius:6px; flex:none; display:block; }
+.fg-meta{ flex:1; min-width:0; font-size:12.5px; line-height:1.5; color:var(--ds-leise, #666); }
+.fg-meta b{ display:block; font-size:14.5px; color:var(--ds-text, #222); }
+.fg-karte.fg-an .fg-meta, .fg-karte.fg-an .fg-meta b{ color:var(--ds-akzent2, #3730a3); }
+/* ab 1.1.0: Karte mit eigenem Knopf („Bearbeiten“) – die Karte ist dann ein div mit zwei Knöpfen */
+.fg-karte-wahl{ flex:1; min-width:0; display:flex; gap:12px; align-items:center; min-height:44px; background:none; border:0; padding:0; margin:0; font:inherit; text-align:left; color:inherit; cursor:pointer; }
+.fg-karte-knopf{ flex:none; }
+
+/* Blatt von unten */
+.fg-blatt{ position:fixed; inset:0; z-index:60; background:#0009; display:flex; align-items:flex-end; justify-content:center; }
+.fg-blatt-box{ background:var(--ds-flaeche, #fff); width:100%; max-width:560px; border-radius:18px 18px 0 0; padding:18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; }
+.fg-blatt h3{ margin:0 0 4px; font-size:16px; }
+.fg-blatt-reihe{ display:flex; gap:8px; margin-top:10px; }
+.fg-blatt-reihe .fg-knopf{ flex:1; min-width:0; }

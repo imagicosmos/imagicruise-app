@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de" data-marke="imagicruise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!-- Das Studio lädt nichts von fremden Servern. Ausnahmen, nur auf Knopfdruck und nach Rückfrage: die Ortssuche bei OpenStreetMap, Infos zum Ort aus der Wikipedia und das Diktieren (Spracherkennung des Browsers).
+     Dazu die eigene Webseite imagicruise.de: Die Android-App liest dort einmal am Tag version.json (Baustein aktualisieren, abschaltbar unter „Über“). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://nominatim.openstreetmap.org https://de.wikipedia.org https://imagicruise.de; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<!--STUDIO-->
+<title>Imagicruise Studio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="bausteine/design.css">
+<link rel="stylesheet" href="bausteine/pc-rahmen.css">
+<link rel="stylesheet" href="bausteine/foto-auswahl.css">
+<link rel="stylesheet" href="bausteine/bewertung.css">
+<link rel="stylesheet" href="bausteine/aktualisieren.css">
+<link rel="stylesheet" href="bausteine/textfeld.css">
+<link rel="stylesheet" href="bausteine/ueber.css">
+<link rel="stylesheet" href="bausteine/menue.css">
+<link rel="stylesheet" href="bausteine/neuigkeiten.css">
+<link rel="stylesheet" href="bausteine/vorschau.css">
+<link rel="stylesheet" href="bausteine/arbeitsflaeche.css">
+<link rel="stylesheet" href="bausteine/fotogruppen.css">
+<link rel="stylesheet" href="bausteine/gestalten.css">
+<link rel="stylesheet" href="bausteine/video-zeitleiste.css">
+<link rel="stylesheet" href="bausteine/bild-fenster.css">
+<link rel="stylesheet" href="studio.css">
+<!-- Vorhang bis zum Startbildschirm (Baustein zauberstab): sofort die richtige Hintergrundfarbe, nichts blitzt auf -->
+<script src="bausteine/zauberstab.js" data-vorhang="imagicruise"></script>
+</head>
+<body>
+<!-- Ab 840 Punkten Breite (nicht in der Android-App) legt der Baustein „pc-rahmen“ Seitenleiste und Kopfzeile um #app;
+     darunter bleibt alles wie bisher (Handy-Bedienung mit Kopf und Menü ⋮) -->
+<div id="app">
+<header class="kopf">
+  <!-- Vorn setzt der Baustein „menue“ Icon, Schriftzug und Untertitel (Name der Reise) ein, hinten den Knopf ⋮
+       (Rundgang, Design, Hilfe, Über, App installieren) – gleich in allen Apps -->
+  <span class="stand" id="stand" role="status" aria-live="polite"></span>
+</header>
+
+<div id="ansicht"><p class="lade">Imagicruise wird geladen …</p></div>
+</div>
+<noscript><p class="lade">Imagicruise braucht JavaScript.</p></noscript>
+
+<!-- Ereignis bearbeiten -->
+<dialog class="blatt" id="blatt" aria-labelledby="blatt-titel"></dialog>
+<!-- KI-Hilfe: Frage für die eigene KI-App bauen, Antwort einfügen (kihilfe.js) -->
+<dialog class="blatt" id="fotogross" aria-labelledby="ug-titel"></dialog>
+
+<dialog class="blatt" id="hilfe" aria-labelledby="hilfe-titel"></dialog>
+<!-- Video zuschneiden (Baustein videoschnitt) -->
+<dialog class="blatt bildfenster" id="video" aria-labelledby="video-titel"></dialog>
+<!-- Als Status teilen (status.js, Baustein vorlagen) -->
+<dialog class="blatt bildfenster" id="status" aria-labelledby="status-titel"></dialog>
+<!-- Fotobuch bei CEWE (fotobuch.js, Baustein vorlagen) -->
+<dialog class="blatt bildfenster fotobuch" id="fotobuch" aria-labelledby="fb-titel"></dialog>
+<!-- Fenster „Neue Reise“ (Rückfragen selbst kommen aus dem Baustein design) -->
+<dialog class="blatt" id="zuordnen" aria-labelledby="zu-titel"></dialog>
+
+<dialog class="blatt" id="pcweg" aria-labelledby="pw-titel"></dialog>
+
+<dialog class="frage" id="frage"></dialog>
+<!-- Vorschau des Reiseberichts -->
+<dialog class="vorschau" id="vorschau" aria-label="Vorschau des Reiseberichts">
+  <div class="vorschau-kopf">
+    <b>Vorschau</b>
+    <div class="umschalter" role="group" aria-label="Breite der Vorschau">
+      <button type="button" data-a="vorschau-breite" data-breite="handy">Handy</button>
+      <button type="button" data-a="vorschau-breite" data-breite="voll" class="an">Bildschirm</button>
+    </div>
+    <button type="button" class="ds-knopf ds-klein" data-a="vorschau-zu">Schließen</button>
+  </div>
+  <div class="vorschau-rahmen"><iframe id="vorschau-seite" title="Reisebericht" src="about:blank"></iframe></div>
+</dialog>
+<!-- Rundgang: erklärt beim ersten Besuch Schritt für Schritt die Ansicht (wie in Imagiclique) -->
+<dialog class="rundgang" id="rundgang" aria-labelledby="rg-titel"><div class="rg-licht"></div><div class="rg-blase"></div></dialog>
+<!-- Meldungen unten, Rückfragen und die Ladeanzeige legt der Baustein design (design.js) selbst an -->
+<!-- Hilfetext für die Seite „Hilfe“ im Menü ⋮ (Baustein menue). data-schritt: welcher Abschnitt beim Öffnen aufgeklappt ist
+     (1 Liste der Reisen, 2 Tage, 3 Reise, 4 Karte, 5 Fertigstellen; siehe hilfeSchritt() in studio.js). -->
+<template id="hilfetext">
+  <details data-schritt="1"><summary>Meine Reisen</summary><div class="im-in">
+    <p>Hier stehen alle deine Reisen. <b>„Neue Reise“</b> braucht nur einen Titel und den Zeitraum; für jeden Tag entsteht eine eigene Seite.</p>
+    <p>Zum Ausprobieren gibt es die <b>Beispielreise</b> durchs Mittelmeer. <b>„Reise-Datei öffnen“</b> holt eine Reise von deinem anderen Gerät oder aus einer Sicherung.</p>
+    <p>Der <b>Rundgang</b> („Rundgang starten“ im Menü ⋮ oben rechts) zeigt dir jede Ansicht Schritt für Schritt.</p>
+    <p><b>Neuigkeiten</b> (im Menü ⋮) zeigen, was in jeder Fassung dazugekommen ist. Nach einem Update erscheint das Neue einmal von selbst.</p>
+    <p><b>Am PC</b> (ab etwa 840 Punkten Breite) steht alles in der <b>Leiste links</b>: Meine Reisen, die Tage der offenen Reise, Reise, Karte und Fertigstellen, darunter Einstellungen (Design, Größe der Knöpfe, Rundgang, Über), Neuigkeiten, Hilfe und „Imagicruise beenden“. <b>Strg+B</b> macht die Leiste schmal, <b>Strg+K</b> springt in die Suche oben: in der Liste findet sie Reisen, in einer Reise springt die Eingabetaste zum nächsten passenden Ereignis. Ein <b>Rechtsklick</b> auf eine Reise oder ein Ereignis zeigt, was damit geht. Nach einem Update erscheint am PC oben ein Band „neue Fassung“.</p>
+  </div></details>
+  <details data-schritt="2"><summary>Tage und Ereignisse</summary><div class="im-in">
+    <p>Oben wählst du den <b>Tag</b>. Zu jedem Tag gehören ein Ort, ein paar Sätze und die <b>Ereignisse</b>: Sehenswürdigkeiten, Ausflüge, Essen und mehr.</p>
+    <p>Am schnellsten geht es mit <b>„Fotos zum Tag“</b>: Imagicruise bündelt die Fotos nach der Aufnahmezeit zu Ereignissen und übernimmt den Aufnahmeort für die Karte, wenn das Foto einen hat. Ein Ereignis öffnest du durch Antippen; gespeichert wird von selbst. Im Ereignis kommen nach dem Titel gleich die Fotos mit „+ Fotos hinzufügen“.</p>
+    <p>Am Handy stehen beim Tag die <b>Ereignisse</b> oben. Überschrift, Art, Ort, Text, Ausgaben und „Tag vorausplanen“ findest du darunter unter <b>„Angaben zum Tag“</b>: antippen zum Auf- und Zuklappen. Am PC stehen beide nebeneinander.</p>
+    <p><b>Fotos aus Imagicoll (Studio am PC):</b> Läuft der Imagicoll-Katalog auf demselben PC und ist dort in den Einstellungen „Imagichron und Imagicruise dürfen lesen“ eingeschaltet, zeigt „+ Fotos“ gleich die Fotos des Katalogs, gesprungen zu den Tagen der Reise, mit Sternen. Ein ⚠ heißt: Das Original ist gerade nicht erreichbar (Festplatte oder NAS nicht verbunden). Mit „Aus Dateien wählen“ kommst du wie bisher zu den Ordnern. Die Fotos bleiben auf dem PC; Imagicruise speichert eine verkleinerte Kopie ohne Aufnahmeort in der Reise.</p>
+    <p><b>Reiseplan:</b> Trage schon vor der Reise ein, was ihr vorhabt, und wähle im Ereignis <b>„Vorausplanen“</b>. Geplantes ist blasser und steht weder im Reisebericht noch auf der Karte. Unterwegs tippst du auf <b>„✓ Erlebt“</b>. Holst du Fotos für einen Tag mit Reiseplan, zeigt Imagicruise die Übersicht <b>„Fotos zuordnen“</b>: Passende Fotogruppen sind schon dem geplanten Ereignis zugeordnet, für jede Gruppe wählst du, wohin sie gehört – auch zu einem schon abgehakten Ereignis, in <b>„Freie Zeit“</b> oder als eigenes Ereignis. Bei Ausflügen genügt ein grober Ort (bis 30 km), bei Shows und Restaurants und am Seetag zählt nur die Uhrzeit. Zeigt die Kamera Ortszeit und weicht die Bordzeit ab, stellst du dort die <b>„Uhr der Fotos“</b> ein. Auch ein <b>ganzer Tag</b> lässt sich planen, etwa ein Hafen oder ein Seetag („Tag vorausplanen“ beim Tag). Beim Abhaken fragt Imagicruise, ob auch die geplanten Ereignisse des Tages erlebt sind.</p>
+    <p><b>Ausgaben und Kilometer:</b> Beim Tag trägst du ein, was ihr ausgegeben habt. Darunter stehen die Kilometer des Tages, als Luftlinie zwischen den Orten. Die Summen findest du bei „Reise“, dort stellst du auch die Währung ein. Ausgaben eines geplanten Tages zählen erst, wenn du ihn abhakst. Die Ausgaben bleiben privat und stehen nicht im Reisebericht, die Kilometer schon.</p>
+    <p>Liegt ein Tag außerhalb des Zeitraums oder ist er falsch entstanden, entfernst du ihn mit <b>„Tag löschen“</b> bzw. <b>„Tag leeren“</b> (ganz unten in den Angaben zum Tag).</p>
+  </div></details>
+  <details data-schritt="3"><summary>Fotos und Videos</summary><div class="im-in">
+    <p>Unter <b>„Reise“</b> wählst du alle Fotos der Reise auf einmal. Imagicruise verteilt sie nach dem Aufnahmedatum auf die Tage. Dort wählst du auch das <b>Titelbild</b>. Holst du später noch einmal Fotos, sind die schon geholten mit <b>„in der Reise“</b> gekennzeichnet, und „Alle“ lässt sie aus. So ist nichts doppelt.</p>
+    <p>Tippe im Ereignis auf ein Foto, um es groß zu sehen. Mit <b>„In anderes Ereignis“</b> verschiebst du es samt Bildtext, auch an einen anderen Tag. „Rückgängig“ holt es zurück, solange das Ereignis offen ist.</p>
+    <p>Unter jedem Foto: Bildtext, Reihenfolge, der Stift für die <b>Bildbearbeitung</b> und der Stern für das Titelbild. In „Foto bearbeiten“ stehen unten die Werkzeuge <b>Zuschnitt</b> (drehen, spiegeln, Format, begradigen), <b>Anpassen</b> (✨ Automatisch, Helligkeit, Kontrast, Farbe, Wärme, Vignette: Wert antippen, dann mit dem Schieber einstellen) und <b>Filter</b> (seitlich wischen), dazu <b>Zurücksetzen</b>. Lange auf das Foto drücken zeigt das Original. „Übernehmen“ steht oben rechts. Mit <b>„Übernehmen und auf die anderen Fotos übertragen“</b> bekommen alle Fotos des Ereignisses dieselben Farben und denselben Filter. Zuschnitt und Drehen bleiben bei jedem Foto.</p>
+    <p>Zu einem Ereignis passt ein <b>kurzes Video</b> von höchstens einer Minute. Den Ausschnitt wählst du auf der Leiste: Griff links für den Anfang, Griff rechts für das Ende, den hellen Bereich dazwischen ziehst du als Ganzes. Die Leiste zeigt kleine Bilder aus dem Video; tippst du darauf, siehst du diese Stelle groß, und mit <b>+</b> und <b>−</b> zoomst du heran, um genauer zu schneiden. <b>„▶ Ausschnitt ansehen“</b> spielt ihn ab, im gewählten Tempo. Imagicruise verkleinert es. Mit dem Stift <b>✎</b> am Video änderst du später Anfang, Ende und Tempo: Imagicruise sichert dafür den gewählten Ausschnitt mit je 5 Sekunden davor und danach in voller Qualität (das braucht mehr Platz). Unter <b>Tempo</b> wird es zur Zeitlupe (¼×, ½×) oder zum Zeitraffer (2×, 4×, 8×), dann ohne Ton. Fertig darf es höchstens eine Minute dauern. Im Zeitraffer darf der Ausschnitt deshalb länger sein. <b>Im Studio am PC mit ffmpeg</b> (ein freies Videoprogramm; liegt es auf dem PC, nutzt das Studio es von selbst) wandelt das Studio Videos schneller um, der Ton bleibt bei ½×, 2× und 4×, und auch Videos, die der Browser nicht öffnen kann (z. B. AVI oder HEVC vom iPhone), lassen sich zuschneiden. Ohne ffmpeg geht alles wie beschrieben.</p>
+    <p><b>Fotos auswählen (Android-App):</b> Einmal antippen wählt ein Foto aus. <b>Lange drücken</b> zeigt es groß, dort blätterst du und wählst mit „Auswählen“. Bewertest du deine Fotos in der App <b>Imagicoll</b> („Fotos sichern“) mit Sternen, zeigt Imagicruise die Sterne an jedem Bild. Oben filterst du dann „ab 4 ★“, „ohne ★“ oder „✓“ (nur die gewählten), und <b>„Beste wählen“</b> nimmt je Tag die besten Fotos der ganzen Reise. <b>„★ Beste“</b> neben einem Tag nimmt nur die besten Fotos dieses Tages. In der großen Ansicht öffnet <b>„★ In Imagicoll bewerten“</b> das Foto in Imagicoll. Nach dem Bewerten bist du zurück, die Sterne stehen gleich am Bild. Ohne Imagicoll ist alles wie gewohnt.</p>
+    <p>Aufnahmeort und Kameradaten werden nur gelesen, um Tag, Uhrzeit und Position vorzuschlagen. In den gespeicherten Fotos stehen sie nicht.</p>
+  </div></details>
+  <details data-schritt="4"><summary>Die Karte</summary><div class="im-in">
+    <p>Die Karte zeigt jeden Tag und jedes Ereignis mit Position, verbunden in der Reihenfolge der Reise. Sie ist gezeichnet; es wird nichts aus dem Internet geladen.</p>
+    <p>Eine Position setzt du beim Tag oder beim Ereignis: Ort eintragen und <b>„Position suchen“</b> antippen (oder Enter; OpenStreetMap, nach Rückfrage). Städte stehen zuerst, dahinter steht, was ein Treffer ist (Stadt, Provinz, Insel …). Danach zeigt eine kleine Karte die Lage. <b>„Mein Standort“</b>, „Auf der Karte antippen“ und Koordinaten findest du unter <b>„Anders festlegen“</b>.</p>
+    <p>Unter <b>„Strecken und Verkehrsmittel“</b> wählst du für jede Strecke, wie du dorthin gekommen bist: Schiff, Fähre, Flugzeug, Bahn, Bus, Auto, Wohnmobil, Motorrad, Fahrrad, zu Fuß oder Seilbahn. Ohne Wahl schätzt Imagicruise aus der Art der Reise und der Entfernung („Automatisch“). Jedes Verkehrsmittel hat auf der Karte seine eigene Linie und ein kleines Bild.</p>
+    <p><b>„▶ Route abspielen“</b> lässt die Route Strecke für Strecke wachsen, das Verkehrsmittel fährt mit. Denselben Knopf gibt es im Reisebericht unter der großen Karte.</p>
+    <p><b>Ort ohne Position:</b> Tippe beim Ort auf <b>„Auf der Karte antippen“</b> (oder in der Liste „Ohne Position“ unter der Karte). Dann tippst du auf der Karte an die richtige Stelle. Vorher heranzoomen macht es genauer.</p>
+    <p><b>Zoomen und Verschieben:</b> mit <b>+</b> und <b>−</b> an der Karte oder mit dem Mausrad, auf dem Handy mit zwei Fingern. Ziehen mit der Maus oder einem Finger verschiebt den Ausschnitt, <b>⤢</b> zeigt wieder die ganze Route. Ganz nah heran steht „Küsten und Orte hier nur ungefähr“ in der Karte: Die Kartendaten zeigen keine Straßen, und die Küste liegt dort oft einige hundert Meter daneben. Im Reisebericht muss man die Karte erst anklicken bzw. antippen, damit man die Seite weiter blättern kann.</p>
+    <p><b>„✋ Punkte verschieben“:</b> Liegt eine Marke nicht dort, wo sie hingehört, schalte das ein und ziehe sie mit Maus oder Finger an die richtige Stelle – am besten nach dem Heranzoomen. Die neue Position gilt für den Tag bzw. das Ereignis der Marke. <b>„↶ Rückgängig“</b> holt die alte Position zurück.</p>
+  </div></details>
+  <details data-schritt="5"><summary>Fertigstellen und Reisebericht</summary><div class="im-in">
+    <p>Die <b>Prüfliste</b> zeigt, was noch fehlt. Die <b>Vorschau</b> zeigt den Reisebericht als Handy oder als großen Bildschirm.</p>
+    <p><b>Nur im Imagicruise Studio am PC:</b> den Reisebericht erzeugen (mit Passwort) und das Fotobuch gestalten. In der Android-App und der Web-App siehst du die Vorschau; die Reise bringst du mit „Auf den PC holen“ oder „Reise als Datei speichern“ zum PC.</p>
+    <p><b>„Als ZIP-Datei speichern“</b> (am PC) liefert eine kleine Webseite in einer ZIP-Datei zum Weitergeben oder Hochladen. Suchmaschinen werden gebeten, ihn nicht aufzunehmen.</p>
+    <p>Mit einem <b>Passwort</b> (Feld „Passwort für den Reisebericht“) liegen Texte, Fotos, Videos und Karte nur verschlüsselt im Bericht. Wer ihn öffnet, gibt das Passwort ein; Groß- und Kleinschreibung und Leerzeichen sind egal. Gib das Passwort zusammen mit der Adresse weiter. Ohne Passwort kann jeder den Bericht lesen, der die Adresse kennt.</p>
+    <p><b>Fotobuch:</b> „Fotobuch gestalten“ macht aus der Reise ein gedrucktes Buch bei CEWE. Jeder Tag wird ein Kapitel, dazu kommen Titelseite und Umschlag mit Rücken. Oben wählst du Format, Einband und Papier (Voreinstellung Groß Panorama, Hardcover, Standard), dazu Stil, Schrift und wie viele Fotos auf eine Seite kommen. Darunter siehst du alle Seiten. Antippen zeigt eine Seite groß: Dort lässt du Fotos weg, und auf der Titelseite wählst du das Titelfoto. Unter „Fotos im Buch“ nimmst du Fotos heraus oder wieder hinein, unter „Texte im Buch“ änderst du Titel und Texte nur fürs Buch. „PDFs erstellen“ speichert zwei Dateien, Inhalt und Umschlag. Die lädst du bei cewe.de unter „Fotobuch aus PDF bestellen“ hoch, mit demselben Format, Einband und Papier. CEWE prüft sie, bevor du bestellst. Die Seitenzahl geht bei CEWE in 4er-Schritten ab 26, deshalb bleiben manchmal Seiten frei.</p>
+  </div></details>
+  <details data-schritt="6"><summary>Sicherung und zweites Gerät</summary><div class="im-in">
+    <p><b>Vom Handy auf den PC:</b> Tippe am Handy im Menü ⋮ auf <b>„Auf den PC holen“</b>. Das Fenster führt dich in drei Schritten: Reise verschicken oder speichern, Datei zum PC bringen, dort öffnen. Am PC heißt der Knopf <b>„Vom Handy holen“</b>.</p>
+    <p>Die <b>Reise als Datei</b> (unter „Fertigstellen“) ist deine Sicherung und der Weg, eine Reise auf ein anderes Gerät zu bringen, z. B. vom Handy auf den PC. Speichere sie zwischendurch immer wieder.</p>
+    <p>Öffnest du die Datei einer Reise, die du schon hast, führt Imagicruise beide zusammen: Neueres bleibt erhalten.</p>
+    <p><b>Android-App neu installieren:</b> Die Freigabe-Fassung der App lässt sich nicht über eine Test-Fassung installieren (Android meldet dann „App nicht installiert“). Speichere vorher jede Reise als Datei, deinstalliere die alte App, installiere die neue und öffne die Dateien dort wieder. Beim Deinstallieren gehen die Reisen in der App verloren.</p>
+    <p><b>Imagicruise am PC installieren:</b> Bald gibt es ein Installationsprogramm für Windows. Python oder andere Programme brauchst du dafür nicht, und Administrator-Rechte auch nicht. Danach startest du Imagicruise über das Startmenü, das Studio öffnet sich im Browser. Das kleine schwarze Fenster dazu bitte offen lassen, Schließen beendet Imagicruise. Deine Reisen liegen wie bisher im Ordner „Imagicruise“ in deinem Benutzerordner und bleiben auch beim Deinstallieren erhalten. Das Installationsprogramm ist noch nicht signiert: Windows (SmartScreen oder die „Intelligente App-Steuerung“) kann davor warnen oder es blockieren.</p>
+  </div></details>
+  <details data-schritt="7"><summary>KI-Hilfe, Infos zum Ort, Diktieren</summary><div class="im-in">
+    <p><b>KI-Hilfe:</b> Imagicruise baut eine Frage für deine eigene KI-App (z. B. ChatGPT). Du kopierst oder teilst sie (Schritt 2), dann erscheint Schritt 3: Dort fügst du die Antwort mit „Antwort einfügen“ ein und übernimmst, was passt. Die KI antwortet als normaler Text mit einer Überschrift. <b>Schneller am Handy:</b> In der KI-App die Antwort lange antippen, „Teilen“ und Imagicruise wählen – dann öffnet sich die KI-Hilfe beim richtigen Ereignis oder Tag mit dem Vorschlag (bis eine Stunde nach der Frage). Kommt nur ein Link zum Chat an, bitte die Antwort selbst teilen oder kopieren. Imagicruise selbst schickt nichts an eine KI. <b>Ausnahme im Studio am PC:</b> Trägst du in der KI-Hilfe unter „Eigener Claude-Schlüssel“ einen eigenen Schlüssel von Anthropic ein, schickt „Direkt an Claude senden“ die Frage (ohne Fotos) direkt an Claude und setzt die Antwort ein. Der Schlüssel bleibt verschlüsselt auf dem PC; eine Frage kostet meist unter einem Cent.</p>
+    <p><b>Infos zum Ort:</b> schlägt in der Wikipedia nach, was in der Nähe liegt. Übertragen wird nur der Name oder die Position, nur auf Knopfdruck.</p>
+    <p><b>Diktieren:</b> schreibt mit, was du sprichst – in den Texten, in Titeln und Überschriften, im Bildtext (Mikrofon neben dem Feld), beim Ort und beim Wunsch an die KI. Dafür nutzt der Browser seine Spracherkennung (bei Chrome verarbeitet Google das Gesprochene, bei Edge Microsoft).</p>
+  </div></details>
+  <details data-schritt="8"><summary>Als Status teilen</summary><div class="im-in">
+    <p><b>Beim Tag</b> kommen zuerst alle Fotos des Tages, schon ausgewählt und nummeriert – wie in Imagiclique. Antippen nimmt ein Foto heraus oder wieder dazu, „3 Fotos bearbeiten ›“ macht daraus eine <b>Gruppe</b>, also ein eigenes Statusbild. Die erste Gruppe bekommt Titel und Text des Tages, jede weitere die des Ereignisses ihres ersten Fotos – hat das Ereignis keinen Titel und Text, den der 1. Gruppe. Beim Gestalten schließt <b>✓</b> die Gruppe ab (weiter mit der nächsten), <b>➤</b> führt zum Senden, <b>‹</b> zurück zu den Fotos. Oben stehen alle Gruppen: antippen öffnet ein Menü (Bearbeiten, Teilen, Fotos dazu, Früher/Später, Auflösen), lange halten und ziehen ändert die Reihenfolge. Unter <b>Senden</b> gehen die ausgewählte Gruppe oder alle fertigen auf einmal raus, jede als eigenes Bild – „Alle fertigen“ schickt auch schon geteilte noch einmal mit. <b>Beim Ereignis</b> geht es gleich zum Gestalten.</p>
+    <p>Aus einem Tag oder Ereignis wird ein Bild für WhatsApp oder Instagram. Oben das Bild, darunter die Einstellungen, ganz unten die Themen <b>Vorlage, Fotos, Text, Stil, Sticker</b> und <b>Teilen</b>, erst die Inhalte, dann das Aussehen. Das Feld mit den Einstellungen ist immer gleich hoch, deshalb bleibt das Bild beim Wechsel an seinem Platz; Vorlagen, Farben, Schriften und Sticker wischst du seitlich durch. Am Tablet und PC stehen die Einstellungen neben dem Bild, am PC die Themen als Reiter darüber. Ein zweiter Tipp auf dasselbe Thema macht das Bild groß. <b>↶ ↷</b> oben nehmen Schritte zurück oder holen sie wieder.</p>
+    <p><b>Im Bild antippen</b> wählt, was oben liegt: einen Sticker, Zettel oder Karte, sonst das Foto. Die Leiste unter dem Bild zeigt immer dieselben Knöpfe, was gerade nicht geht, ist grau: <b>Zoomen</b> (ziehen verschiebt den Ausschnitt, der Regler zoomt), <b>Tauschen</b>, <b>Ordnen</b> (bei Sofortbild, Pinwand und Album: ziehen, gelber Punkt für die Größe, weißer Kreis zum Drehen), <b>Zurück</b>, <b>Vorn</b>, <b>Hinten</b>, <b>Darunter</b> (wählt, was unter dem Gewählten liegt) und <b>Weg</b>. Tippst du auf den <b>Text</b>, öffnet sich das Thema „Text“.</p>
+    <p><b>Vorlage:</b> jede als kleines Bild mit deinen Fotos. <b>Fotos:</b> „Bildfüllend“ oder „Ganzes Foto“; antippen wählt ein Foto aus oder ab, lange halten und ziehen ändert die Reihenfolge. <b>Text:</b> Titel, Text und Fußzeile gelten nur für dieses Statusbild – im Reisebericht bleibt der Text des Tages bzw. Ereignisses. „↺ Text vom Ereignis“ holt ihn zurück. <b>Stil:</b> Farben und Anlass, die Schrift (jede zeigt deinen Titel als Probe) und das Logo. <b>Sticker:</b> antippen setzt einen aufs Bild; nach den Anlässen kommen Emoji in Gruppen, zuletzt benutzte stehen unter „Zuletzt“.</p>
+    <p>Unter <b>Teilen</b>: für WhatsApp oder Instagram, Speichern, „In Imagiclique gestalten“ und „↺ Neu beginnen“. Deine Gestaltung merkt sich Imagicruise je Tag und Ereignis, auch für das nächste Mal.</p>
+  </div></details>
+</template>
+<input type="file" id="datei-fotos" accept="image/*" multiple hidden>
+<input type="file" id="datei-video" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden>
+<input type="file" id="datei-paket" accept=".zip,application/zip" hidden>
+
+<script src="../abspieler/arten.js"></script>
+<script src="../abspieler/karte.js"></script>
+<script src="../abspieler/weltkarte.js"></script>
+<script src="modell.js"></script>
+<script src="abgleich.js"></script>
+<script src="zip.js"></script>
+<script src="bausteine/foto-daten.js"></script>
+<script src="bausteine/foto-auswahl.js"></script>
+<script src="bausteine/bewertung.js"></script>
+<script src="fotos.js"></script>
+<script src="bausteine/krypto.js"></script>
+<script src="paket.js"></script>
+<script src="bausteine/bild-bearbeitung.js"></script>
+<script src="bausteine/bild-fenster.js"></script>
+<script src="bildbearbeitung.js"></script>
+<script src="bausteine/orts-info.js"></script>
+<script src="bausteine/ki-kern.js"></script>
+<script src="kihilfe.js"></script>
+<script src="bausteine/video-schnitt.js"></script>
+<script src="fassung.js"></script>
+<script src="bausteine/aktualisieren.js"></script>
+<script src="bausteine/design.js"></script>
+<script src="bausteine/textfeld.js"></script>
+<script src="bausteine/ueber.js"></script>
+<script src="bausteine/menue.js"></script>
+<script src="bausteine/neuigkeiten.js"></script>
+<script src="bausteine/pc-rahmen.js"></script>
+<script src="speicher.js"></script>
+<script src="bausteine/vorlagen.js"></script>
+<script src="bausteine/fotobuch.js"></script>
+<script src="bausteine/sticker.js"></script>
+<script src="bausteine/vorschau.js"></script>
+<script src="bausteine/arbeitsflaeche.js"></script>
+<script src="bausteine/gestalten.js"></script>
+<script src="bausteine/verlauf.js"></script>
+<script src="status.js"></script>
+<script src="bausteine/fotogruppen.js"></script>
+<script src="statusgruppen.js"></script>
+<script src="fotobuch.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

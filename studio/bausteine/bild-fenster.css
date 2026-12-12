@@ -1,0 +1,72 @@
+/* Baustein „bildbearbeitung“ – Aussehen des Bearbeitungsfensters (seit 1.2.0, ab 1.3.0 nach dem Entwurf entwurf.html, Karte #124).
+   Quelle: Repo imagicosmos/bausteine, bildbearbeitung/bild-fenster.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN.
+   Farben, Ecken, Knöpfe, Wischleisten und Regler aus dem Baustein design ab 1.3.0 (--ds-…, .ds-knopf, .ds-wisch, .ds-regler), hell und dunkel.
+   Handy: Kopf, Foto, festes Feld (214, bei „Groß“ 240), Werkzeugreihe unten. PC (Klasse bf-pc ab 900 breit): Feld und Werkzeuge rechts, 360 breit.
+   Das Foto ist bei jedem Werkzeug gleich groß und an derselben Stelle. Jeder Knopf mindestens 44 Punkte. */
+.bf-fenster{ box-sizing:border-box; width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; padding:0; border:0;
+  background:var(--ds-flaeche, #fff); color:var(--ds-text, #16191f); font-family:var(--ds-schrift, system-ui, sans-serif); overflow:hidden; }
+.bf-fenster[open]{ display:flex; flex-direction:column; }
+.bf-fenster.bf-pc{ width:min(1120px, calc(100vw - 48px)); height:min(780px, calc(100dvh - 48px)); margin:auto; border-radius:var(--ds-radius, 14px);
+  box-shadow:var(--ds-schatten-gross, 0 12px 32px rgba(0,0,0,.2)); }
+.bf-fenster::backdrop{ background:rgba(15,13,45,.5); }
+.bf-fenster [hidden]{ display:none !important; }
+.bf-fenster *, .bf-fenster *::before, .bf-fenster *::after{ box-sizing:border-box; }
+
+/* Kopf: Abbrechen | Titel | Übernehmen */
+.bf-kopf{ flex:none; display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; border-bottom:1px solid var(--ds-linie, #d9dce3); }
+.bf-kopf h2{ flex:1 1 0; min-width:0; margin:0; text-align:center; font:700 1rem/1.2 var(--ds-schrift-titel, var(--ds-schrift, system-ui)); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bf-kopf .ds-knopf{ flex:0 1 auto; min-width:44px; min-height:44px; padding:8px 12px; overflow-wrap:anywhere; -webkit-hyphens:auto; hyphens:auto; }   /* große Schrift: Knöpfe brechen um, der Titel wird gekürzt */
+@media (max-width:380px){ .bf-kopf{ gap:6px; } .bf-kopf .ds-knopf{ padding:8px 10px; } .bf-kopf h2{ font-size:.95rem; } }
+.bf-fenster .ds-knopf{ min-height:44px; }
+
+.bf-innen{ flex:1; min-height:0; min-width:0; display:flex; flex-direction:column; }
+.bf-pc .bf-innen{ flex-direction:row; }
+
+/* Foto: füllt den Platz, die Größe setzt bild-fenster.js (passen); lange drücken zeigt das Original */
+.bf-foto{ position:relative; flex:1; min-height:0; overflow:hidden; display:grid; place-items:center; background:#0d0f12;
+  touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; outline:none; }
+.bf-foto:focus-visible{ box-shadow:inset 0 0 0 3px var(--ds-akzent, #6d28d9); }
+.bf-rahmen{ position:relative; overflow:hidden; line-height:0; max-width:calc(100% - 24px); max-height:calc(100% - 24px); }
+.bf-rahmen canvas{ display:block; width:100%; height:100%; }
+.bf-marke{ position:absolute; top:10px; left:50%; transform:translateX(-50%); background:#000c; color:#fff; font:600 13px/1.4 var(--ds-schrift, system-ui);
+  padding:4px 12px; border-radius:999px; pointer-events:none; z-index:2; }
+.bf-ausschnitt{ position:absolute; box-sizing:border-box; border:2px solid #fff; box-shadow:0 0 0 9999px rgba(10,10,30,.55); cursor:move;
+  background:linear-gradient(to right, transparent 33.2%, rgba(255,255,255,.45) 33.2%, rgba(255,255,255,.45) 33.5%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,.45) 66.5%, rgba(255,255,255,.45) 66.8%, transparent 66.8%),
+    linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,.45) 33.2%, rgba(255,255,255,.45) 33.5%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,.45) 66.5%, rgba(255,255,255,.45) 66.8%, transparent 66.8%); }
+.bf-ausschnitt:focus-visible{ outline:3px solid var(--ds-akzent, #6d28d9); outline-offset:2px; }
+/* Ecken: sichtbar 30 Punkte, zum Greifen 44 */
+.bf-ausschnitt i{ position:absolute; width:30px; height:30px; border:5px solid var(--ds-akzent-zart, #ede9fe); box-sizing:border-box; }
+.bf-ausschnitt i::before{ content:""; position:absolute; inset:-12px; }
+.bf-ausschnitt i[data-h=nw]{ left:-2px; top:-2px; border-right:0; border-bottom:0; cursor:nwse-resize; }
+.bf-ausschnitt i[data-h=ne]{ right:-2px; top:-2px; border-left:0; border-bottom:0; cursor:nesw-resize; }
+.bf-ausschnitt i[data-h=sw]{ left:-2px; bottom:-2px; border-right:0; border-top:0; cursor:nesw-resize; }
+.bf-ausschnitt i[data-h=se]{ right:-2px; bottom:-2px; border-left:0; border-top:0; cursor:nwse-resize; }
+
+/* unten: Feld, Übertragen, Werkzeugreihe (am PC rechts: Werkzeugreihe oben) */
+.bf-unten{ flex:none; min-width:0; display:flex; flex-direction:column; border-top:1px solid var(--ds-linie, #d9dce3); background:var(--ds-flaeche, #fff); }
+.bf-pc .bf-unten{ width:360px; flex:none; border-top:0; border-left:1px solid var(--ds-linie, #d9dce3); }
+.bf-bereich{ order:1; height:214px; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:12px 0 6px; }   /* fest hoch: das Foto springt nicht */
+:root[data-knoepfe=gross] .bf-bereich{ height:240px; }
+.bf-pc .bf-bereich{ order:2; flex:1; height:auto; padding:16px 0; }
+.bf-weiter{ order:2; padding:8px 14px; border-top:1px solid var(--ds-linie, #d9dce3); }
+.bf-pc .bf-weiter{ order:3; }
+.bf-weiter .ds-knopf{ width:100%; }
+.bf-reihe{ order:3; display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 1fr); border-top:1px solid var(--ds-linie, #d9dce3); padding-bottom:env(safe-area-inset-bottom, 0px); }
+.bf-pc .bf-reihe{ order:1; border-top:0; border-bottom:1px solid var(--ds-linie, #d9dce3); padding-bottom:0; }
+.bf-werkzeuge{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); min-width:0; }
+.bf-wz{ min-height:58px; min-width:44px; display:grid; justify-items:center; align-content:center; gap:2px; background:none; border:0; color:var(--ds-leise, #596070);
+  font:12.5px/1.2 var(--ds-schrift, system-ui); cursor:pointer; padding:6px 4px; -webkit-tap-highlight-color:transparent; }
+.bf-wz span{ max-width:100%; overflow-wrap:anywhere; -webkit-hyphens:auto; hyphens:auto; text-align:center; }   /* große Schrift: Beschriftung bricht um */
+.bf-wz svg{ width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.bf-wz[aria-pressed=true]{ color:var(--ds-akzent2, #5b21b6); font-weight:700; box-shadow:inset 0 3px 0 var(--ds-akzent, #6d28d9); }
+.bf-pc .bf-wz[aria-pressed=true]{ box-shadow:inset 0 -3px 0 var(--ds-akzent, #6d28d9); }
+.bf-zurueck{ border-left:1px solid var(--ds-linie, #d9dce3); }
+.bf-wz:disabled{ opacity:.45; cursor:default; }
+.bf-fenster button:focus-visible{ outline:3px solid var(--ds-akzent, #6d28d9); outline-offset:-3px; }
+
+/* Inhalt der Werkzeuge */
+.bf-teil{ display:grid; gap:6px; align-content:start; }
+.bf-dreh{ padding:0 14px 4px; flex-wrap:wrap; }
+.bf-dreh .ds-knopf{ flex:1 1 auto; min-width:0; padding:8px 6px; overflow-wrap:anywhere; -webkit-hyphens:auto; hyphens:auto; }   /* große Schrift: die Knöpfe gehen in die nächste Zeile */
+.bf-hinweis{ margin:0; padding:0 14px 8px; font-size:12.5px; line-height:1.4; color:var(--ds-leise, #596070); }
+@media (prefers-reduced-motion: no-preference){ .bf-wz{ transition:color .15s, box-shadow .15s; } }
