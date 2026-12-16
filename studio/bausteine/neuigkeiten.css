@@ -1,0 +1,19 @@
+/* Baustein „neuigkeiten“ – Aussehen der Liste und der Seite „Neuigkeiten“. VERSION = "1.0.0"
+   Quelle: Repo imagicosmos/bausteine, neuigkeiten/neuigkeiten.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN.
+   Die Seite selbst (Kopf, Zurück, Blättern) hat das Aussehen von „Über“ und „Hilfe“ aus menue.css; Farben aus design.css.
+   Alles mit :where(), damit eine App mit eigener Gestaltung (Imagiclique) ohne Mühe gewinnt. */
+
+:where(.neu-fassung){ margin:18px 0 6px; font-size:15px; }
+:where(.neu-fassung) small{ color:var(--im-leise, var(--ds-leise, #5b6075)); font-weight:400; }
+:where(.neu-punkte){ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+:where(.neu-punkte) li{ display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; font-size:14px; line-height:1.45; }
+:where(.neu-art){ font-size:11px; font-weight:700; letter-spacing:.02em; padding:2px 8px; border-radius:10px; margin-top:1px; white-space:nowrap;
+  background:color-mix(in srgb, var(--im-akzent, var(--ds-akzent, #4338ca)) 18%, transparent); color:var(--im-text, var(--ds-text, #15182c)); }
+:where(.neu-art.behoben){ background:color-mix(in srgb, var(--im-leise, var(--ds-leise, #5b6075)) 22%, transparent); }
+
+/* Eigene Seite des Bausteins */
+:where(.nk-seite) .nk-lead{ color:var(--im-leise, var(--ds-leise, #5b6075)); font-size:13.5px; line-height:1.45; margin:14px 0 12px; }
+:where(.nk-seite) .nk-liste:empty{ display:none; }
+:where(.nk-seite) .nk-hinweis{ color:var(--im-leise, var(--ds-leise, #5b6075)); font-size:12px; line-height:1.4; margin:22px 0 0; }
+:where(.nk-seite) .nk-fuss{ display:flex; justify-content:flex-end; margin:20px 0 0; }
+:where(.nk-seite) .nk-weiter{ min-width:120px; }

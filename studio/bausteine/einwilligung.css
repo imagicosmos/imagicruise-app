@@ -1,0 +1,53 @@
+/* Baustein „einwilligung“ – Aussehen des Fensters „Personen auf X Fotos“ (einwilligung.js, pruefen()). Farben aus dem Baustein
+   design (--ds-…), damit Hell und Dunkel von selbst stimmen. Schrift in rem/em, damit große Schrift mitwächst.
+   Knöpfe mindestens 44 × 44 (auch ohne design und am PC).
+   Quelle: Repo imagicosmos/bausteine, einwilligung/einwilligung.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN. */
+.ew-blatt{ width:min(680px, calc(100vw - 16px)); max-width:none; max-height:calc(100dvh - 16px); margin:auto; padding:0; border:0;
+  border-radius:var(--ds-radius, 14px); background:var(--ds-flaeche, #fff); color:var(--ds-text, #16191f);
+  box-shadow:var(--ds-schatten-gross, 0 12px 32px rgba(0,0,0,.28)); font:1rem/1.45 var(--ds-schrift, system-ui, sans-serif); box-sizing:border-box; overflow:hidden; }
+.ew-blatt[open]{ display:flex; flex-direction:column; }
+.ew-blatt::backdrop{ background:rgba(10,12,16,.5); }
+.ew-blatt *, .ew-blatt *::before, .ew-blatt *::after{ box-sizing:border-box; }
+.ew-blatt [hidden]{ display:none !important; }
+.ew-kopf{ display:flex; align-items:center; min-height:52px; padding:10px 16px; border-bottom:1px solid var(--ds-linie, #d9dce3); flex:none; }
+.ew-kopf h2{ flex:1; min-width:0; margin:0; font:700 1.15em/1.25 var(--ds-schrift-titel, inherit); overflow-wrap:anywhere; }
+.ew-kopf h2:focus{ outline:none; }
+.ew-kopf h2:focus-visible{ outline:3px solid var(--ds-akzent, #6d28d9); outline-offset:2px; }
+.ew-inhalt{ display:grid; gap:var(--ds-abstand-3, 12px); padding:var(--ds-abstand-3, 12px) 16px; overflow:auto; min-height:0; flex:1 1 auto; }
+.ew-oben{ display:grid; gap:var(--ds-abstand-2, 8px); }
+.ew-blatt p{ margin:0; overflow-wrap:anywhere; }
+.ew-leise{ color:var(--ds-leise, #596070); font-size:.9em; }
+.ew-frage{ font-weight:600; }
+.ew-meldung{ font-weight:600; }
+.ew-meldung:empty{ display:none; }
+/* Knöpfe: nie kleiner als 44 × 44, Text bricht um statt abgeschnitten zu werden */
+.ew-blatt button{ min-height:44px; min-width:44px; height:auto; white-space:normal; overflow-wrap:break-word; hyphens:manual; text-align:center; font-size:1em; line-height:1.25; }
+.ew-gruppe{ display:grid; gap:var(--ds-abstand-2, 8px); padding:var(--ds-abstand-3, 12px); border-radius:var(--ds-radius-klein, 9px); background:var(--ds-flaeche2, #eceef2); }
+.ew-knoepfe{ display:flex; flex-wrap:wrap; gap:var(--ds-abstand-2, 8px); }
+.ew-knoepfe > button{ flex:1 1 auto; max-width:100%; }
+.ew-blatt button[aria-pressed="true"]{ outline:2px solid var(--ds-akzent, #6d28d9); outline-offset:1px; }
+/* „Trotzdem so veröffentlichen“ (seit 1.1.0): ganz unten, klein wie ein Verweis, mit Rückfrage. Trotzdem 44 hoch zum Tippen. */
+.ew-ueberspringen{ display:grid; gap:var(--ds-abstand-2, 8px); padding-top:var(--ds-abstand-2, 8px); border-top:1px solid var(--ds-linie, #d9dce3); }
+.ew-blatt .ew-trotzdem{ justify-self:start; max-width:100%; padding:4px 2px; background:none; border:0; box-shadow:none; color:var(--ds-leise, #596070);
+  font-size:.9em; font-weight:400; text-decoration:underline; text-underline-offset:2px; text-align:left; justify-content:flex-start; }
+.ew-blatt .ew-trotzdem:hover{ background:none; color:var(--ds-text, #16191f); }
+.ew-rueckfrage{ display:grid; gap:var(--ds-abstand-2, 8px); padding:var(--ds-abstand-3, 12px); border:1px solid var(--ds-warn, #92400e);
+  border-radius:var(--ds-radius-klein, 9px); background:var(--ds-flaeche2, #eceef2); }
+.ew-fuss{ flex:none; padding:10px 16px 14px; border-top:1px solid var(--ds-linie, #d9dce3); }
+/* Fotos als Karten: Bild (so, wie es veröffentlicht wird), was erkannt wurde, drei Wahlen (sicherer Weg zuerst) */
+.ew-fotos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 16em), 1fr)); gap:var(--ds-abstand-3, 12px); }
+.ew-foto{ min-width:0; display:flex; flex-direction:column; gap:var(--ds-abstand-2, 8px); padding:8px;
+  border:1px solid var(--ds-linie, #d9dce3); border-radius:var(--ds-radius-klein, 9px); background:var(--ds-flaeche, #fff); }
+.ew-rahmen{ display:flex; align-items:center; justify-content:center; aspect-ratio:4 / 3; border-radius:6px; overflow:hidden; background:var(--ds-flaeche2, #eceef2); }
+.ew-bild{ display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+.ew-weg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%;
+  background:repeating-linear-gradient(135deg, var(--ds-flaeche2, #eceef2) 0 10px, var(--ds-grund, #f4f5f7) 10px 20px); }
+.ew-weg-zeichen{ font-size:2em; line-height:1; }
+.ew-stand{ font-weight:600; font-size:.95em; line-height:1.3; }
+.ew-wahlen{ flex-direction:column; }
+.ew-wahlen > button{ flex:none; width:100%; }
+.ew-weglassen{ border-style:dashed; }
+.ew-weglassen .ew-stand{ color:var(--ds-warn, #92400e); }
+/* Spalten nie breiter als das Fenster: lange Wörter bei großer Schrift brechen erst um, wenn sie gar nicht in eine Zeile passen */
+.ew-inhalt, .ew-oben, .ew-gruppe, .ew-ueberspringen, .ew-rueckfrage{ grid-template-columns:minmax(0, 1fr); }
+.ew-inhalt > *, .ew-oben > *, .ew-gruppe > *, .ew-ueberspringen > *, .ew-rueckfrage > *{ min-width:0; }

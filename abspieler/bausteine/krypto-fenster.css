@@ -1,0 +1,55 @@
+/* Baustein „krypto“ – Aussehen des Passwortfensters (krypto-fenster.js). Version: siehe krypto.js.
+   Quelle: Repo imagicosmos/bausteine, krypto/krypto-fenster.css. In den Apps eine Kopie: NICHT VON HAND ÄNDERN.
+   Farben aus design (--ds-…). Fehlt design.css, gelten die eigenen Rückfallfarben (gleiche Werte wie design),
+   hell oder dunkel nach Einstellung des Geräts. */
+.kf-huelle{
+  --kf-grund:var(--ds-grund, #f4f5f7); --kf-flaeche:var(--ds-flaeche, #ffffff); --kf-linie:var(--ds-linie, #d9dce3);
+  --kf-feldrand:var(--ds-feldrand, #b4b9c4); --kf-text:var(--ds-text, #16191f); --kf-text2:var(--ds-text2, #3a3f4b);
+  --kf-leise:var(--ds-leise, #596070); --kf-akzent:var(--ds-akzent, #3d5a99); --kf-akzent2:var(--ds-akzent2, #2f4778);
+  --kf-akzent-text:var(--ds-akzent-text, #ffffff); --kf-fehler:var(--ds-fehler, #b3261e); --kf-fehler-zart:var(--ds-fehler-zart, #fbe9e7);
+  --kf-warn:var(--ds-warn, #7a5a00); --kf-warn-zart:var(--ds-warn-zart, #fff4d6);
+  --kf-schatten:var(--ds-schatten-gross, 0 12px 40px rgba(16,24,40,.18));
+  font-family:var(--ds-schrift, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  color:var(--kf-text); box-sizing:border-box;
+}
+@media (prefers-color-scheme: dark){
+  .kf-huelle{
+    --kf-grund:var(--ds-grund, #0f1115); --kf-flaeche:var(--ds-flaeche, #171a20); --kf-linie:var(--ds-linie, #2d323c);
+    --kf-feldrand:var(--ds-feldrand, #4a5160); --kf-text:var(--ds-text, #eceef2); --kf-text2:var(--ds-text2, #c8ccd5);
+    --kf-leise:var(--ds-leise, #9aa1ae); --kf-akzent:var(--ds-akzent, #8fa8e0); --kf-akzent2:var(--ds-akzent2, #b3c6f0);
+    --kf-akzent-text:var(--ds-akzent-text, #0f1115); --kf-fehler:var(--ds-fehler, #ffb4ab); --kf-fehler-zart:var(--ds-fehler-zart, #3b1a17);
+    --kf-warn:var(--ds-warn, #f0c86a); --kf-warn-zart:var(--ds-warn-zart, #3a3017);
+    --kf-schatten:var(--ds-schatten-gross, 0 12px 40px rgba(0,0,0,.5));
+  }
+}
+.kf-huelle *, .kf-huelle *::before, .kf-huelle *::after{ box-sizing:border-box; }
+.kf-ueber{ position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; background:var(--kf-grund); overflow:auto; }
+.kf-im-ziel{ display:flex; justify-content:center; padding:16px 0; }
+.kf-fenster{ width:100%; max-width:400px; background:var(--kf-flaeche); border:1px solid var(--kf-linie); border-radius:var(--ds-radius, 14px);
+  box-shadow:var(--kf-schatten); padding:24px; }
+.kf-titel{ margin:0 0 8px; font-family:var(--ds-schrift-titel, inherit); font-size:22px; line-height:1.25; font-weight:700; color:var(--kf-text); overflow-wrap:anywhere; }
+.kf-text{ margin:0 0 16px; font-size:15px; line-height:1.45; color:var(--kf-text2); overflow-wrap:anywhere; }
+.kf-form{ display:flex; flex-direction:column; gap:12px; margin:0; }
+.kf-zeile{ position:relative; display:flex; }
+.kf-feld{ flex:1; min-width:0; min-height:48px; padding:10px 52px 10px 14px; font:inherit; font-size:17px; color:var(--kf-text);
+  background:var(--kf-flaeche); border:1.5px solid var(--kf-feldrand); border-radius:var(--ds-radius-klein, 9px); }
+.kf-feld::placeholder{ color:var(--kf-leise); }
+.kf-feld:focus{ outline:3px solid var(--kf-akzent); outline-offset:1px; border-color:var(--kf-akzent); }
+.kf-falsch .kf-feld{ border-color:var(--kf-fehler); background:var(--kf-fehler-zart); }
+.kf-falsch .kf-feld:focus{ outline-color:var(--kf-fehler); }
+.kf-auge{ position:absolute; right:2px; top:50%; transform:translateY(-50%); width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+  border:0; background:transparent; color:var(--kf-leise); border-radius:var(--ds-radius-klein, 9px); cursor:pointer; padding:0; }
+.kf-auge:hover{ color:var(--kf-text); }
+.kf-auge:focus-visible{ outline:3px solid var(--kf-akzent); outline-offset:-3px; }
+.kf-auge svg{ width:22px; height:22px; fill:currentColor; }
+.kf-auge .kf-strich{ display:none; }
+.kf-auge .kf-zu .kf-strich{ display:inline; }
+/* Knopf: sieht mit und ohne design.css gleich aus */
+.kf-huelle .kf-knopf{ display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; padding:10px 16px; font:inherit; font-size:16px; font-weight:650;
+  color:var(--kf-akzent-text); background:var(--kf-akzent); border:1px solid var(--kf-akzent); border-radius:var(--ds-radius-klein, 9px); cursor:pointer; }
+.kf-huelle .kf-knopf:hover{ background:var(--kf-akzent2); border-color:var(--kf-akzent2); }
+.kf-huelle .kf-knopf:focus-visible{ outline:3px solid var(--kf-akzent); outline-offset:2px; }
+.kf-huelle .kf-knopf:disabled{ opacity:.7; cursor:progress; }
+.kf-meldung{ margin:0; min-height:1.4em; font-size:15px; font-weight:600; color:var(--kf-fehler); }
+.kf-meldung:empty{ min-height:0; }
+.kf-hinweis{ padding:12px 14px; border-radius:var(--ds-radius-klein, 9px); background:var(--kf-warn-zart); color:var(--kf-warn); font-weight:500; line-height:1.45; }

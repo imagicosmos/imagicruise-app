@@ -1,0 +1,108 @@
+/* Baustein „pc-rahmen“ – gemeinsamer Rahmen der PC-Programme (Karte #141). Quelle: Repo imagicosmos/bausteine.
+   In den Apps eine Kopie: NICHT VON HAND ÄNDERN.
+   Farben, Schrift, Ecken und Schatten nur aus dem Baustein design (ab 1.4.0, Variablen --ds-…); hier keine eigenen Farben.
+   Unter 840 Punkten Breite ist vom Rahmen nichts zu sehen: nur der Inhalt der App bleibt (Handy-Bedienung). */
+
+/* ---------- ab 840: der Rahmen füllt das ganze Fenster ---------- */
+.pr-ziel{ margin:0; }
+.pr-rahmen{ display:flex; height:100vh; height:100dvh; width:100%; overflow:hidden; background:var(--ds-grund); color:var(--ds-text);
+  font-family:var(--ds-schrift); box-sizing:border-box; }
+.pr-rahmen *, .pr-menue *{ box-sizing:border-box; }
+
+/* Seitenleiste */
+.pr-leiste{ width:252px; flex:none; background:var(--ds-flaeche); border-right:1px solid var(--ds-linie); display:flex; flex-direction:column;
+  transition:width .18s; min-height:0; }
+.pr-schmal .pr-leiste{ width:68px; }
+.pr-lkopf{ display:flex; align-items:center; gap:10px; padding:14px 8px 10px 14px; min-height:62px; }
+.pr-logo{ width:36px; height:36px; border-radius:9px; flex:none; }
+.pr-wort{ min-width:0; }
+.pr-zug{ font-family:var(--ds-schrift-marke); font-weight:700; font-size:21px; line-height:1.05; white-space:nowrap; letter-spacing:.2px; color:var(--ds-text); }
+.pr-zug span{ background:linear-gradient(90deg, var(--ds-marke2), var(--ds-marke3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.pr-zusatz{ font-size:12px; color:var(--ds-leise); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pr-umschalten{ margin-left:auto; flex:none; border:0; background:none; color:var(--ds-leise); cursor:pointer; padding:6px; border-radius:8px;
+  width:34px; height:34px; display:grid; place-items:center; }
+.pr-umschalten:hover{ background:var(--ds-flaeche2); color:var(--ds-text); }
+.pr-umschalten svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; }
+/* schmal: Schriftzug weg, der Umschalter steht unter dem Logo (mit Maus und Tastatur erreichbar) */
+.pr-schmal .pr-wort{ display:none; }
+.pr-schmal .pr-lkopf{ flex-direction:column; justify-content:center; gap:6px; padding:14px 0 6px; }
+.pr-schmal .pr-umschalten{ margin:0; }
+
+.pr-nav{ flex:1; overflow-x:hidden; overflow-y:auto; padding:4px 8px; min-height:0; }
+.pr-gruppe{ font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ds-leise); padding:14px 10px 6px; }
+.pr-schmal .pr-gruppe{ font-size:0; padding:12px 0 4px; }
+.pr-schmal .pr-gruppe::after{ content:""; display:block; margin:0 14px; border-top:1px solid var(--ds-linie); }
+.pr-punkt{ display:flex; align-items:center; gap:11px; width:100%; min-height:38px; border:0; background:none; color:var(--ds-text2); font:inherit;
+  font-size:14.5px; line-height:1.25; text-align:left; padding:8px 10px; border-radius:var(--ds-radius-klein); cursor:pointer; position:relative; }
+.pr-punkt .pr-sym{ width:19px; height:19px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.pr-punkt:hover{ background:var(--ds-flaeche2); color:var(--ds-text); }
+.pr-punkt:focus-visible, .pr-umschalten:focus-visible, .pr-pfadknopf:focus-visible, .pr-menue button:focus-visible{ outline:2px solid var(--ds-akzent); outline-offset:-2px; }
+.pr-punkt[aria-current=page]{ background:var(--ds-akzent-zart); color:var(--ds-akzent2); font-weight:650; }
+.pr-txt{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pr-zahl{ margin-left:auto; font-size:12px; color:var(--ds-leise); font-variant-numeric:tabular-nums; }
+.pr-punkt[aria-current=page] .pr-zahl{ color:var(--ds-akzent2); }
+.pr-neu{ margin-left:auto; width:8px; height:8px; flex:none; border-radius:50%; background:var(--ds-akzent); }
+.pr-zahl:not([hidden]) + .pr-neu{ margin-left:6px; }
+.pr-punkt.pr-unter{ padding-left:40px; font-size:14px; min-height:34px; }
+.pr-zahl[hidden], .pr-neu[hidden]{ display:none; }
+.pr-schmal .pr-punkt{ justify-content:center; padding:10px 0; }
+/* schmal: Text unsichtbar, für Vorleser aber da */
+.pr-schmal .pr-txt{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.pr-schmal .pr-zahl, .pr-schmal .pr-punkt.pr-unter{ display:none; }
+.pr-schmal .pr-neu{ position:absolute; top:7px; right:14px; margin:0; }
+.pr-fuss{ border-top:1px solid var(--ds-linie); padding:10px 16px 12px; font-size:12px; color:var(--ds-leise); line-height:1.45; overflow-wrap:anywhere; }
+.pr-fuss[hidden]{ display:none; }
+.pr-schmal .pr-fuss{ font-size:0; padding:8px 0; }
+
+/* Hauptteil: Kopfzeile, Band, Inhalt */
+.pr-haupt{ flex:1; display:flex; flex-direction:column; min-width:0; min-height:0; }
+.pr-kopf{ display:flex; align-items:center; gap:14px; padding:0 24px; height:62px; flex:none; border-bottom:1px solid var(--ds-linie); background:var(--ds-flaeche); }
+.pr-pfad{ font-size:14px; color:var(--ds-leise); display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden; white-space:nowrap; }
+.pr-pfad b{ color:var(--ds-text); font-weight:600; overflow:hidden; text-overflow:ellipsis; }
+.pr-pfadknopf{ border:0; background:none; font:inherit; color:inherit; cursor:pointer; padding:2px 4px; margin:0 -4px; border-radius:6px; }
+.pr-pfadknopf:hover{ color:var(--ds-text); background:var(--ds-flaeche2); }
+.pr-trenner{ color:var(--ds-leise); }
+.pr-suche{ margin-left:auto; display:flex; align-items:center; gap:8px; flex:0 1 340px; min-width:180px; border:1px solid var(--ds-feldrand);
+  border-radius:var(--ds-radius-klein); padding:0 10px; height:36px; color:var(--ds-leise); background:var(--ds-grund); cursor:text; }
+.pr-suche:focus-within{ border-color:var(--ds-akzent); box-shadow:0 0 0 3px var(--ds-akzent-zart); }
+.pr-suche-sym{ width:16px; height:16px; flex:none; stroke:currentColor; fill:none; stroke-width:2; }
+.pr-suche input{ flex:1; min-width:0; border:0; outline:0; background:none; color:var(--ds-text); font:inherit; font-size:14px; height:100%; }
+.pr-suche input::placeholder{ color:var(--ds-leise); }
+.pr-kopf-rechts{ display:flex; align-items:center; gap:10px; }
+.pr-kopf-rechts:empty{ display:none; }
+.pr-suche + .pr-kopf-rechts{ margin-left:0; }
+.pr-pfad + .pr-kopf-rechts{ margin-left:auto; }
+.pr-tasten{ display:inline-flex; gap:3px; margin-left:auto; flex:none; }
+.pr-rahmen kbd, .pr-menue kbd{ font-family:var(--ds-schrift); font-size:11.5px; border:1px solid var(--ds-feldrand); border-bottom-width:2px; border-radius:5px;
+  padding:1px 5px; color:var(--ds-text2); background:var(--ds-flaeche); line-height:1.3; }
+.pr-band{ display:flex; align-items:center; gap:12px; flex:none; background:var(--ds-akzent-zart); border:1px solid var(--ds-akzent); color:var(--ds-text);
+  border-radius:var(--ds-radius); padding:10px 16px; margin:18px 28px 0; font-size:14.5px; }
+.pr-band[hidden]{ display:none; }
+.pr-band-text{ flex:1; min-width:0; }
+.pr-inhalt{ flex:1; overflow:auto; min-height:0; padding:22px 28px; }
+
+/* Name beim Darüberfahren in der schmalen Leiste */
+.pr-tipp{ position:fixed; z-index:1001; background:var(--ds-text); color:var(--ds-grund); font:12.5px/1.3 var(--ds-schrift); padding:4px 8px;
+  border-radius:6px; white-space:nowrap; pointer-events:none; box-shadow:var(--ds-schatten); }
+.pr-tipp[hidden]{ display:none; }
+
+/* Rechtsklick-Menü */
+.pr-menue{ position:fixed; z-index:1000; min-width:230px; max-width:360px; background:var(--ds-flaeche); color:var(--ds-text); border:1px solid var(--ds-linie);
+  border-radius:var(--ds-radius-klein); box-shadow:var(--ds-schatten-gross); padding:6px; font-family:var(--ds-schrift); }
+.pr-menue[hidden]{ display:none; }
+.pr-menue button{ display:flex; align-items:center; width:100%; gap:10px; border:0; background:none; font:inherit; font-size:14px; color:var(--ds-text);
+  padding:7px 10px; border-radius:6px; cursor:pointer; text-align:left; }
+.pr-menue button:hover, .pr-menue button:focus-visible{ background:var(--ds-akzent-zart); }
+.pr-menue button[disabled]{ color:var(--ds-leise); cursor:default; background:none; }
+.pr-menue .pr-gefahr{ color:var(--ds-fehler); }
+.pr-menue hr{ border:0; border-top:1px solid var(--ds-linie); margin:5px 4px; }
+
+@media (prefers-reduced-motion: reduce){ .pr-leiste{ transition:none; } }
+
+/* ---------- unter 840: nichts vom Rahmen, der Inhalt steht allein (Handy-Bedienung der App) ---------- */
+@media (max-width: 839.98px){
+  .pr-rahmen{ display:block; height:auto; overflow:visible; background:none; }
+  .pr-leiste, .pr-kopf, .pr-band, .pr-menue, .pr-tipp{ display:none !important; }
+  .pr-haupt{ display:block; }
+  .pr-inhalt{ overflow:visible; padding:0; }
+}
