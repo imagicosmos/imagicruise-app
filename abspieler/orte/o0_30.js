@@ -1,0 +1,6 @@
+// Erzeugt von werkzeuge/orte_bauen.mjs – nicht von Hand ändern.
+// Orte: © GeoNames (geonames.org), Lizenz CC BY 4.0.
+(function (w) { var O = w.IMAGICRUISE_ORTE || (w.IMAGICRUISE_ORTE = { genau: 1000, kacheln: {}, bloecke: {} }); O.bloecke["0_30"] = 1;
+  Object.assign(O.kacheln, {"0_30":[],"0_31":[],"0_32":[[548,893,"El Abiodh Sidi Cheikh",63]],"0_33":[],"0_34":[[152,830,"Saida",52],[145,758,"’Aïn el Hadjar",73],[835,864,"Djebilet Rosfa",81]],"1_30":[],"1_31":[],"1_32":[],"1_33":[[19,683,"El Bayadh",56],[261,99,"Brezina",70]],"1_34":[[547,842,"’Aïn Deheb",64]],"2_30":[[884,576,"El Menia",60]],"2_31":[],"2_32":[],"2_33":[[865,800,"Laghouat",52]],"2_34":[[102,113,"Aflou",56],[527,445,"El Idrissia",65],[795,621,"Charef",66]],"3_30":[],"3_31":[],"3_32":[[673,491,"Ghardaia",52],[633,267,"Metlili Chaamba",63],[767,826,"Berriane",65]],"3_33":[],"3_34":[[263,673,"Djelfa",47],[503,154,"Messaad",56],[225,344,"’Aïn el Bell",65],[767,500,"Feidh el Botma",66],[485,896,"Dar Chioukh",67]],"4_30":[],"4_31":[],"4_32":[[499,792,"Guerara",60]],"4_33":[],"4_34":[[988,387,"Sidi Khaled",63],[164,841,"’Aïn el Melh",65]]});
+  if (typeof module !== "undefined" && module.exports) module.exports = O;
+})(typeof globalThis !== "undefined" ? globalThis : this);

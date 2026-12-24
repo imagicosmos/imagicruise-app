@@ -1,0 +1,6 @@
+// Erzeugt von werkzeuge/orte_bauen.mjs – nicht von Hand ändern.
+// Orte: © GeoNames (geonames.org), Lizenz CC BY 4.0.
+(function (w) { var O = w.IMAGICRUISE_ORTE || (w.IMAGICRUISE_ORTE = { genau: 1000, kacheln: {}, bloecke: {} }); O.bloecke["-65_5"] = 1;
+  Object.assign(O.kacheln, {"-65_8":[[747,889,"El Tigre",48],[835,887,"San José de Guanipa",57],[289,844,"Pariaguán",63]],"-65_9":[[536,430,"Anaco",52],[642,306,"Cantaura",58],[171,456,"Aragua de Barcelona",64],[451,740,"San Mateo",74],[992,714,"Urica",82],[345,306,"Santa Ana",105]],"-64_8":[[453,124,"Ciudad Bolívar",43],[435,162,"Soledad",66]],"-64_9":[[817,746,"Maturín",39],[391,691,"Punta de Mata",59],[387,818,"Caicara",68],[269,425,"Aguasay",105],[513,970,"Aragua",105],[780,979,"Quiriquire",105],[391,607,"Santa Bárbara",105]],"-63_8":[[359,351,"Ciudad Guayana",35],[594,16,"Upata",54],[803,699,"Barrancas",70],[546,394,"Sierra Imataca",105],[648,994,"Uracoa",105]],"-63_9":[[948,63,"Tucupita",56],[355,5,"Temblador",64],[748,971,"Pedernales",105]],"-62_8":[[93,11,"El Palmar",105],[117,33,"El Palmer",105]],"-62_9":[],"-61_8":[[2,581,"Curiapo",105]],"-61_9":[]});
+  if (typeof module !== "undefined" && module.exports) module.exports = O;
+})(typeof globalThis !== "undefined" ? globalThis : this);

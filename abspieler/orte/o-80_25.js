@@ -1,0 +1,6 @@
+// Erzeugt von werkzeuge/orte_bauen.mjs – nicht von Hand ändern.
+// Orte: © GeoNames (geonames.org), Lizenz CC BY 4.0.
+(function (w) { var O = w.IMAGICRUISE_ORTE || (w.IMAGICRUISE_ORTE = { genau: 1000, kacheln: {}, bloecke: {} }); O.bloecke["-80_25"] = 1;
+  Object.assign(O.kacheln, {"-80_25":[[703,728,"Alice Town",95]],"-80_26":[],"-80_27":[],"-80_28":[],"-79_25":[[950,67,"San Andros",77]],"-79_26":[[333,533,"Lucaya",62],[300,533,"Freeport",66],[23,687,"West End",73],[217,517,"Eight Mile Rock",75],[718,627,"High Rock",84]],"-79_27":[[672,220,"Grand Cay",103]],"-79_28":[],"-78_25":[[657,58,"Nassau",48],[583,50,"Killarney",70],[131,752,"Bullocks Harbour",104]],"-78_26":[[489,871,"Cooper’s Town",77],[936,541,"Marsh Harbour",80],[714,677,"Treasure Cay",94],[610,21,"Sandy Point",100],[433,317,"Hard Bargain",105]],"-78_27":[],"-78_28":[],"-77_25":[[364,502,"Dunmore Town",90],[236,547,"Spanish Wells",91],[767,167,"Governor's Harbour",105],[333,450,"Upper Bogue",109]],"-77_26":[[43,539,"Hope Town",102]],"-77_27":[],"-77_28":[],"-76_25":[],"-76_26":[],"-76_27":[],"-76_28":[]});
+  if (typeof module !== "undefined" && module.exports) module.exports = O;
+})(typeof globalThis !== "undefined" ? globalThis : this);

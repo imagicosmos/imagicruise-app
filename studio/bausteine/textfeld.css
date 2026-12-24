@@ -1,0 +1,69 @@
+/* Baustein „textfeld“ – Gestaltung. Quelle: Repo imagicosmos/bausteine, textfeld/textfeld.css.
+   In den Apps eine Kopie: NICHT VON HAND ÄNDERN. Farben aus dem Baustein design (--ds-…), sonst feste Grundwerte;
+   eine App ohne design kann --tf-… setzen. */
+.tf{ margin:0 0 var(--ds-abstand-3, 12px); }
+.tf-kopf{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+/* Kurzer Hinweis neben dem Namen (ab 1.3.0): „Ich höre zu …“, „Geleert – ↶ holt den Text zurück“. Eine Zeile, kürzt mit …,
+   damit die Kopfzeile nicht höher wird. */
+.tf-hinweis{ flex:1 1 0; min-width:0; text-align:right; font-size:.8rem; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  color:var(--tf-leise, var(--ds-leise, #596070)); }
+.tf-hinweis:empty{ display:none; }
+.tf-extra{ display:flex; flex-wrap:wrap; gap:6px; margin-left:auto; }
+.tf-name{ font-size:.9rem; font-weight:600; color:var(--tf-leise, var(--ds-leise, #596070)); }
+.tf-knoepfe{ display:flex; flex-wrap:wrap; gap:6px; margin-left:auto; }
+/* Ab 1.3.0 (Karte #187): Diktieren und Leeren als Bildchen rechts im Feld. Größe folgt der Bedienung: PC mit Maus 34,
+   Finger (pointer: coarse) und „Größe der Knöpfe: Groß“ 44 – passt jeweils ins 44 hohe Feld, das Feld wird nicht höher.
+   Der Text im Feld bekommt rechts so viel Abstand, wie die Bildchen brauchen. */
+.tf{ --tf-sym:34px; --tf-breit:var(--tf-sym); }
+/* ab 1.3.1 (Karte #184): mit dem Finger trifft man 48 × 48 – das Bildchen ist 48 breit und 44 hoch, dazu oben und unten 2 unsichtbarer Rand;
+   das Feld bleibt so hoch wie ein normales */
+@media (pointer: coarse){ .tf{ --tf-sym:44px; --tf-breit:48px; } .tf-rahmen .tf-knopf::before{ content:""; position:absolute; inset:-2px 0; } }
+:root[data-knoepfe=gross] .tf{ --tf-sym:44px; }
+.tf-rahmen{ position:relative; }
+.tf-rahmen > .tf-knoepfe{ position:absolute; top:0; right:0; height:max(44px, var(--tf-sym)); display:flex; flex-wrap:nowrap; align-items:center;
+  gap:0; margin:0; padding-right:max(0px, calc((44px - var(--tf-sym)) / 2)); }
+.tf[data-tf-einzeilig] .tf-rahmen > .tf-knoepfe{ bottom:0; height:auto; }       /* einzeilig: mittig, auch wenn große Schrift das Feld höher macht */
+.tf-rahmen .tf-knopf{ position:relative; box-sizing:border-box; width:var(--tf-breit); height:var(--tf-sym); min-width:var(--tf-breit); min-height:var(--tf-sym); padding:0;
+  justify-content:center; background:transparent; border:0; border-radius:999px; color:var(--tf-leise, var(--ds-leise, #596070)); font-size:1rem; }
+.tf-rahmen .tf-knopf:hover{ background:var(--tf-flaeche2, var(--ds-flaeche2, #eceef2)); color:var(--tf-text, var(--ds-text, #16191f)); }
+.tf-rahmen .tf-knopf:focus-visible{ outline:2px solid var(--tf-akzent, var(--ds-akzent, #6d28d9)); outline-offset:-2px; }
+.tf-rahmen .tf-sym{ width:20px; height:20px; }
+.tf-rahmen .tf-diktat.tf-an{ border:0; }
+.tf-rahmen:has(.tf-knoepfe[data-tf-anzahl="1"]) > .tf-feld{ padding-right:calc(var(--tf-breit) + 8px); }
+.tf-rahmen:has(.tf-knoepfe[data-tf-anzahl="2"]) > .tf-feld{ padding-right:calc(2 * var(--tf-breit) + 8px); }
+/* Ab 1.4.0 (Karte #203): in mehrzeiligen Feldern stehen die Bildchen rechts oben untereinander (Reihenfolge wie im HTML: Emoji der App,
+   Diktieren, Leeren), der Text wird nur um eine Knopfbreite schmaler. --tf-spalte ist die Höhe der Spalte: So hoch ist das Feld
+   mindestens. Zwischen den Bildchen 4 Abstand, damit sich die Tippflächen (48) nicht überdecken. */
+.tf-rahmen:has(> textarea.tf-feld) > .tf-knoepfe{ flex-direction:column; justify-content:flex-start; gap:4px; bottom:auto; height:auto; padding-top:3px;
+  margin-right:var(--tf-balken, 0px); }   /* rollt das Feld, stehen die Bildchen neben dem Rollbalken (Breite misst textfeld.js) */
+.tf-rahmen:has(> .tf-knoepfe[data-tf-anzahl]) > textarea.tf-feld{ padding-right:calc(var(--tf-breit) + 8px); }
+.tf-rahmen:has(> .tf-knoepfe[data-tf-anzahl="1"]){ --tf-spalte:calc(var(--tf-sym) + 6px); }
+.tf-rahmen:has(> .tf-knoepfe[data-tf-anzahl="2"]){ --tf-spalte:calc(2 * var(--tf-sym) + 10px); }
+.tf-rahmen:has(> .tf-knoepfe[data-tf-anzahl="3"]){ --tf-spalte:calc(3 * var(--tf-sym) + 14px); }
+/* Wortlaut der Bildchen-Knöpfe nur für den Vorleser */
+.tf-weg{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.tf-knopf{ display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:5px 12px; font:inherit; font-size:.85rem; cursor:pointer;
+  color:var(--tf-text, var(--ds-text, #16191f)); background:var(--tf-flaeche2, var(--ds-flaeche2, #eceef2));
+  border:1px solid var(--tf-linie, var(--ds-linie, #d9dce3)); border-radius:var(--ds-radius-rund, 999px); -webkit-tap-highlight-color:transparent; }
+/* Handy (Fingerbedienung, ab 1.1.0, Karte #156): Knöpfe mindestens 44 hoch und 44 breit, auch ohne „Groß“. Die Knopfleiste bricht um. */
+@media (pointer: coarse){ .tf-knopf{ min-height:44px; min-width:44px; justify-content:center; } }
+.tf-knopf:active{ filter:var(--ds-druck, brightness(.94)); }
+/* Mikrofon-Bildchen wächst mit der Schrift (ab 1.2.0; vorher fest 15px, bei normaler Schrift gleich groß) */
+.tf-sym{ width:1.1em; height:1.1em; flex:none; }
+.tf-diktat.tf-an{ color:var(--tf-fehler, var(--ds-fehler, #b91c1c)); background:var(--tf-fehler-zart, var(--ds-fehler-zart, #fee2e2));
+  border-color:var(--tf-fehler, var(--ds-fehler, #b91c1c)); }
+.tf-diktat.tf-an .tf-sym{ animation:tf-puls 1.2s ease-in-out infinite; }
+@keyframes tf-puls{ 50%{ opacity:.35; } }
+@media (prefers-reduced-motion: reduce){ .tf-diktat.tf-an .tf-sym{ animation:none; } }
+.tf-feld{ display:block; width:100%; box-sizing:border-box; min-height:44px; padding:9px 11px; font:inherit; line-height:1.45;
+  color:var(--tf-text, var(--ds-text, #16191f)); background:var(--tf-flaeche, var(--ds-flaeche, #ffffff));
+  border:1px solid var(--tf-feldrand, var(--ds-feldrand, #b4b9c4)); border-radius:var(--ds-radius-klein, 9px); }
+textarea.tf-feld{ min-height:max(110px, var(--tf-spalte, 0px)); resize:vertical; }
+/* Einzeilige Felder (ab 1.2.0, Karte #165): Suchfelder sehen aus wie die anderen; das eigene ✕ des Browsers fehlt, wo es „Leeren“ gibt */
+input[type="search"].tf-feld{ -webkit-appearance:none; appearance:none; }
+.tf:has(.tf-leeren) input[type="search"].tf-feld::-webkit-search-cancel-button{ -webkit-appearance:none; display:none; }
+.tf-feld:focus{ outline:none; border-color:var(--tf-akzent, var(--ds-akzent, #6d28d9)); box-shadow:0 0 0 3px var(--tf-akzent-zart, var(--ds-akzent-zart, #ede9fe)); }
+.tf-feld::placeholder{ color:var(--tf-leise, var(--ds-leise, #596070)); opacity:.8; }
+.tf-zaehler{ margin-top:4px; text-align:right; font-size:.8rem; color:var(--tf-leise, var(--ds-leise, #596070)); }
+.tf-zaehler[data-stufe="fast"]{ color:var(--tf-warn, var(--ds-warn, #92400e)); }
+.tf-zaehler[data-stufe="zuviel"]{ color:var(--tf-fehler, var(--ds-fehler, #b91c1c)); font-weight:600; }

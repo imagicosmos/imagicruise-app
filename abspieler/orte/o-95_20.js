@@ -1,0 +1,6 @@
+// Erzeugt von werkzeuge/orte_bauen.mjs – nicht von Hand ändern.
+// Orte: © GeoNames (geonames.org), Lizenz CC BY 4.0.
+(function (w) { var O = w.IMAGICRUISE_ORTE || (w.IMAGICRUISE_ORTE = { genau: 1000, kacheln: {}, bloecke: {} }); O.bloecke["-95_20"] = 1;
+  Object.assign(O.kacheln, {"-91_20":[[949,371,"Calkiní",72],[998,586,"Maxcanú",73],[943,320,"Dzitbalché",74],[866,177,"Hecelchakán",75],[918,479,"Halachó",76],[826,137,"Pomuch",76],[774,40,"Tenabo",77],[603,860,"Celestún",78],[972,442,"Bécal",79],[851,401,"Nunkiní",80],[890,508,"Cepeda",85],[943,289,"Bacabchén",87],[902,436,"Cuch Holoch",89],[897,334,"Santa Cruz Pueblo",90],[959,397,"Tepakán",90],[862,307,"San Antonio Sahcabchén",90],[897,237,"Pocboc",91],[841,619,"Kochol",91],[837,547,"Santa María Acú",92],[760,398,"Santa Cruz Ex-Hacienda",93],[842,704,"San Rafael",93],[883,600,"Santo Domingo",93],[883,204,"Santa Cruz",94],[786,644,"Chunchucmil",94],[757,508,"Tankuché",95],[911,606,"Santa Rosa",96],[892,184,"Dzitnup",96],[759,245,"Chunkanán",96],[781,366,"Pucnachén",96],[547,691,"Isla Arena",97],[873,570,"Dzidzibachi",98],[883,676,"Paraíso",99],[830,665,"Coahuila",99]],"-91_21":[[975,167,"Sisal",90]],"-91_22":[],"-91_23":[],"-91_24":[]});
+  if (typeof module !== "undefined" && module.exports) module.exports = O;
+})(typeof globalThis !== "undefined" ? globalThis : this);

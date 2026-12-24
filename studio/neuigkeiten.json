@@ -1,0 +1,410 @@
+{
+  "format": "imagineuigkeiten",
+  "version": 1,
+  "app": "imagicruise",
+  "eintraege": [
+    {
+      "version": "0.1.421",
+      "datum": "2026-12-24",
+      "punkte": [
+        { "art": "besser", "text": "Fotos mit Personen: Auch wenn du nur „Gesichter unscharf machen“ wählst, merkt sich Imagicruise das. Das Foto erscheint dann überall unscharf, auch bei „Als Status teilen“, und beim nächsten Reisebericht ist deine Wahl meist schon eingestellt." }
+      ]
+    },
+    {
+      "version": "0.1.417",
+      "datum": "2026-12-24",
+      "punkte": [
+        { "art": "neu", "text": "Fotos mit Personen: Du kannst jetzt jedes Gesicht einzeln unscharf oder scharf stellen und übersehene Gesichter selbst markieren. Tippe dazu im Fenster „Personen auf … Fotos“ auf das Foto, oder im großen Foto auf „Gesichter einzeln wählen“ (PC und Android-App). Das gilt auch für „Als Status teilen“." },
+        { "art": "besser", "text": "Kleine Gesichter werden besser gefunden, und unscharf wird nur noch das Gesicht, nicht mehr die halbe Person." }
+      ]
+    },
+    {
+      "version": "0.1.409",
+      "datum": "2026-12-23",
+      "punkte": [
+        { "art": "neu", "text": "In der Android-App und bei Fotos aus Imagicoll: Drückst du beim Auswählen lange auf ein Foto, zeigt „ⓘ Foto-Infos“ Aufnahmezeit, Ort, Größe und Kamera. In der Android-App haben Fotos mit Ort ein 📍." },
+        { "art": "besser", "text": "„Was ist auf dem Bild?“ fragt die KI jetzt gezielt nach dem Namen. Die Frage kannst du vor dem Senden ändern, und das Foto geht in besserer Qualität mit." },
+        { "art": "besser", "text": "„Antwort einfügen“ funktioniert jetzt auch in der Android-App." },
+        { "art": "besser", "text": "„Sehenswürdigkeiten in diesem Ausflug“ zeigt jetzt auch Fotos ohne Ort. In der Android-App und am PC kannst du dort eine KI fragen, was darauf zu sehen ist." },
+        { "art": "besser", "text": "„Als Status teilen“: Gewählte Fotos bleiben beim Auswählen in voller Größe und haben einen dünneren Rahmen." }
+      ]
+    },
+    {
+      "version": "0.1.400",
+      "datum": "2026-12-23",
+      "punkte": [
+        { "art": "neu", "text": "„Was ist auf dem Bild?“ (Android-App und PC): Unter dem großen Foto eines Stopps kannst du eine KI fragen, was zu sehen ist, und die Antwort unter das Foto oder in den Text des Ereignisses setzen." },
+        { "art": "neu", "text": "Gesichter macht Imagicruise vorher auf deinem Gerät unscharf, und du siehst das Bild, bevor es weggeht." },
+        { "art": "neu", "text": "„Tag ansehen“ und „Ereignis ansehen“ zeigen dir gleich, wie es im Reisebericht aussieht. Das Feld für den Bildtext wächst jetzt mit dem Text." },
+        { "art": "besser", "text": "Texte der KI: Die Knöpfe sagen, wohin der Text kommt, und danach führt „Dort ansehen“ genau an die Stelle." },
+        { "art": "besser", "text": "In großen Textfeldern stehen die Knöpfe zum Diktieren und Leeren untereinander, so bleibt mehr Platz für den Text." }
+      ]
+    },
+    {
+      "version": "0.1.388",
+      "datum": "2026-12-23",
+      "punkte": [
+        { "art": "neu", "text": "Bei „Sehenswürdigkeiten in diesem Ausflug“ kannst du ein Foto antippen, groß ansehen und mit zwei Fingern vergrößern." },
+        { "art": "neu", "text": "Unter dem großen Foto schreibst oder diktierst du den Bildtext, oder du tippst an, was das Foto zeigt." },
+        { "art": "neu", "text": "„Infos zu diesem Foto“ schlägt in der Wikipedia nach, was genau dort liegt, wo das Foto entstand." }
+      ]
+    },
+    {
+      "version": "0.1.382",
+      "datum": "2026-12-22",
+      "punkte": [
+        { "art": "besser", "text": "Fährst du mit Auto, Bus, Wohnmobil oder Motorrad, folgt die Linie auf der Karte jetzt den Autobahnen und großen Straßen, auf Inseln wie Mallorca, Sizilien oder Kreta den Hauptstraßen, mit der Bahn den Bahnstrecken." },
+        { "art": "neu", "text": "Ganz nah herangezoomt zeigt die Karte die großen Straßen und Bahnlinien dezent im Hintergrund." }
+      ]
+    },
+    {
+      "version": "0.1.373",
+      "datum": "2026-12-22",
+      "punkte": [
+        { "art": "neu", "text": "Neue Reiseart „Flusskreuzfahrt“: Das Schiff fährt auf der Karte auf Rhein, Donau, Mosel, Rhône, Seine, Douro und anderen Flüssen Europas statt quer über Land." },
+        { "art": "besser", "text": "Startet eine Kreuzfahrt in einem Flusshafen wie Hamburg, fährt das Schiff erst den Fluss hinunter und dann über das Meer." },
+        { "art": "besser", "text": "Videos von der Handykamera sind deutlich schneller übernommen, und der Fortschrittsbalken läuft gleich los." },
+        { "art": "besser", "text": "Ein Video darf jetzt bis zu drei Minuten lang sein statt einer." },
+        { "art": "behoben", "text": "Am PC klappt der Reisebericht mit Passwort jetzt auch mit längeren Videos." }
+      ]
+    },
+    {
+      "version": "0.1.361",
+      "datum": "2026-12-21",
+      "punkte": [
+        { "art": "neu", "text": "Zu jedem Ort mit Fotos zeigt die Karte die Stadt oder das Dorf dazu, so siehst du auch weit herausgezoomt alle Häfen deiner Kreuzfahrt." },
+        { "art": "neu", "text": "Unter der Karte wählst du, welche Orte sie zeigt: keine, nur große Städte, Städte, auch Kleinstädte oder auch Dörfer; das gilt auch im Reisebericht." }
+      ]
+    },
+    {
+      "version": "0.1.354",
+      "datum": "2026-12-21",
+      "punkte": [
+        { "art": "besser", "text": "Im Mittelmeer, in Nord- und Ostsee, an der Atlantikküste, auf den Atlantikinseln und in der Karibik zeigt die Karte beim Hineinzoomen die Küsten genau, und die Schiffslinie beginnt am Hafen statt davor." }
+      ]
+    },
+    {
+      "version": "0.1.349",
+      "datum": "2026-12-21",
+      "punkte": [
+        { "art": "neu", "text": "Schiff und Fähre fahren auf der Karte über das Wasser statt quer über Land, auch durch Bosporus, Messina oder den Nord-Ostsee-Kanal." },
+        { "art": "neu", "text": "Fährt das Schiff anders, ziehst du mit „Punkte verschieben“ die Linie an die richtige Stelle; „Route zurücksetzen“ macht es wieder rückgängig." },
+        { "art": "behoben", "text": "Hältst du „Route abspielen“ an, kannst du die Karte wieder zoomen und verschieben." }
+      ]
+    },
+    {
+      "version": "0.1.335",
+      "datum": "2026-12-21",
+      "punkte": [
+        { "art": "neu", "text": "„Sehenswürdigkeiten in diesem Ausflug“ findet zu jedem Ort, an dem du fotografiert hast, Einträge aus der Wikipedia zum Auswählen." },
+        { "art": "neu", "text": "Die gewählten Texte kommen mit Quelle in das Ereignis, auf Wunsch fasst die KI-Hilfe sie zusammen." },
+        { "art": "neu", "text": "Die Fotos bekommen dabei den Namen der Sehenswürdigkeit als Bildtext, und auf Wunsch kommen Ort und „Was war heute?“ zum Tag dazu." }
+      ]
+    },
+    {
+      "version": "0.1.321",
+      "datum": "2026-12-21",
+      "punkte": [
+        { "art": "neu", "text": "Mehrere Ereignisse eines Tages lassen sich zu einem zusammenlegen, mit allen Fotos und Texten." },
+        { "art": "neu", "text": "Ein Ereignis lässt sich teilen: Tippe auf das Foto, mit dem das neue beginnt." },
+        { "art": "neu", "text": "Trägst du bei einem Ereignis „von“ und „bis“ ein, kommen die Fotos aus dieser Zeit von selbst dorthin." }
+      ]
+    },
+    {
+      "version": "0.1.311",
+      "datum": "2026-12-20",
+      "punkte": [
+        { "art": "besser", "text": "Am Handy siehst du jetzt alle Bereiche der Reise nebeneinander, auch „Fertigstellen“." },
+        { "art": "besser", "text": "In „Als Status teilen“ bleibt die Fotoliste beim Antippen stehen, und du siehst sofort, dass ein Bild vorbereitet wird." },
+        { "art": "besser", "text": "Die Prüfliste sagt dir mit Uhrzeit und Ort, welchem Ereignis noch ein Titel fehlt." },
+        { "art": "besser", "text": "Die Knöpfe unter den Fotos sind größer und haben Abstand, und „Größe der Knöpfe: Groß“ macht am Handy wieder einen deutlichen Unterschied." },
+        { "art": "neu", "text": "Tippe ein Foto im Ereignis groß an, dann kannst du auch am Handy festhalten, dass alle Personen einverstanden sind." }
+      ]
+    },
+    {
+      "version": "0.1.302",
+      "datum": "2026-12-20",
+      "punkte": [
+        { "art": "neu", "text": "Unter jeder Reise steht jetzt, ob alles gesichert ist oder wann die letzte Sicherung war." },
+        { "art": "neu", "text": "Mit „Jetzt sichern“ speicherst du die Reise samt Fotos als Datei, am iPhone zum Beispiel in iCloud." },
+        { "art": "besser", "text": "Große Reisen mit vielen Videos lassen sich jetzt mit viel weniger Arbeitsspeicher sichern, und jede Sicherung wird gleich geprüft." }
+      ]
+    },
+    {
+      "version": "0.1.296",
+      "datum": "2026-12-20",
+      "punkte": [
+        { "art": "behoben", "text": "Beim allerersten Öffnen der Web-App erscheint nicht mehr „Neue Version geladen“, obwohl nichts neu ist." }
+      ]
+    },
+    {
+      "version": "0.1.291",
+      "datum": "2026-12-20",
+      "punkte": [
+        { "art": "neu", "text": "Am iPhone und iPad zeigt Imagicruise jetzt, wie du die App mit „Teilen → Zum Home-Bildschirm“ installierst, am besten bevor du deine erste Reise anlegst." },
+        { "art": "neu", "text": "In der Hilfe steht eine kurze Anleitung „Unterwegs mit dem iPhone“." },
+        { "art": "besser", "text": "Diktieren und Leeren sitzen jetzt als kleine Bildchen direkt im Textfeld und nehmen weniger Platz weg." }
+      ]
+    },
+    {
+      "version": "0.1.284",
+      "datum": "2026-12-16",
+      "punkte": [
+        { "art": "besser", "text": "In der KI-Hilfe heißt es jetzt „Claude direkt fragen“, ohne Fachwörter, und alle Knöpfe dort sind groß genug zum Antippen." }
+      ]
+    },
+    {
+      "version": "0.1.279",
+      "datum": "2026-12-15",
+      "punkte": [
+        { "art": "neu", "text": "Beim Statusbild wählst du bei Collage, Pinwand und Album, wie viele Fotos auf ein Bild kommen. Die übrigen Fotos ergeben weitere Bilder, durch die du mit den Pfeilen blätterst." },
+        { "art": "besser", "text": "Teilen und Speichern schicken alle Bilder einer Gruppe zusammen." },
+        { "art": "besser", "text": "Kopf und Leiste im Statusbild haben jetzt dieselbe Höhe wie in Imagiclique." }
+      ]
+    },
+    {
+      "version": "0.1.275",
+      "datum": "2026-12-15",
+      "punkte": [
+        { "art": "besser", "text": "Beim Statusbild am Handy blätterst du mit Pfeilen am Bildrand, oben im Bild steht „Bild 2 von 3“, und das Dreieck oben rechts klappt die Einstellungen zu und auf." },
+        { "art": "besser", "text": "Zugeklappt zeigt die Leiste unter dem Bild, solange nichts angetippt ist, grau, was zu tun ist: „Tippe oben auf Text, Sticker oder Foto …“." },
+        { "art": "besser", "text": "Die Leiste zeigt nur noch, was du gerade brauchst: beim Zoomen einen großen Regler, beim Tauschen einen Hinweis, beim Ordnen die Ordnen-Knöpfe." }
+      ]
+    },
+    {
+      "version": "0.1.271",
+      "datum": "2026-12-14",
+      "punkte": [
+        { "art": "neu", "text": "Startest du Imagicruise am PC erneut, während es schon läuft, öffnet sich das laufende Studio wieder, statt ein zweites zu starten."},
+        { "art": "besser", "text": "Bei Fotos mit Personen steht der sichere Weg zuerst: Gesichter unscharf machen, Weglassen und erst dann „Alle sind einverstanden“." }
+      ]
+    },
+    {
+      "version": "0.1.266",
+      "datum": "2026-12-13",
+      "punkte": [
+        { "art": "besser", "text": "„Imagicruise neu starten“ steht am PC jetzt auch in der Leiste links, gleich neben „Imagicruise beenden“." }
+      ]
+    },
+    {
+      "version": "0.1.262",
+      "datum": "2026-12-13",
+      "punkte": [
+        { "art": "neu", "text": "Am PC kannst du Imagicruise unter der Liste der Reisen neu starten, ohne das Fenster zu schließen." },
+        { "art": "besser", "text": "Läuft gerade eine Videoumwandlung, beendet sich Imagicruise nicht mittendrin, sondern sagt, dass es noch arbeitet." },
+        { "art": "neu", "text": "Vor dem Erzeugen des Reiseberichts fragt Imagicruise bei Fotos mit Personen: veröffentlichen, Gesichter weichzeichnen oder weglassen." }
+      ]
+    },
+    {
+      "version": "0.1.253",
+      "datum": "2026-12-12",
+      "punkte": [
+        { "art": "neu", "text": "Diktieren geht jetzt auch in Titeln, Überschriften, beim Ort, beim Wunsch an die KI und im Bildtext unter jedem Foto." },
+        { "art": "neu", "text": "In der Web-App am iPhone kannst du Fotos im iPhone-Format HEIC einfach auswählen." },
+        { "art": "besser", "text": "Den Reisebericht erzeugen und das Fotobuch gestalten gibt es jetzt nur noch im Imagicruise Studio am PC; in der App siehst du weiter die Vorschau." }
+      ]
+    },
+    {
+      "version": "0.1.247",
+      "datum": "2026-12-11",
+      "punkte": [
+        { "art": "besser", "text": "Am Handy stehen beim Tag die Ereignisse und „Fotos zum Tag“ gleich oben, die Angaben zum Tag klappst du bei Bedarf auf." },
+        { "art": "besser", "text": "Im Ereignis kommen nach dem Titel gleich die Fotos, und alle Knöpfe sind am Handy groß genug für den Finger." },
+        { "art": "besser", "text": "Die Ortssuche zeigt bei jedem Treffer, was er ist (Stadt, Kirche, Dorf …), und die Lage siehst du auf einer kleinen Karte." },
+        { "art": "besser", "text": "Die KI-Hilfe ist einfacher: Die KI antwortet in normalem Text, und „Antwort einfügen“ erscheint erst, wenn du die Frage weitergegeben hast." },
+        { "art": "besser", "text": "Beim Status liegt das Logo der Pinwand nicht mehr auf der Karte, und die Knöpfe heißen kurz „Zoomen“, „Tauschen“, „Ordnen“." }
+      ]
+    },
+    {
+      "version": "0.1.232",
+      "datum": "2026-12-10",
+      "punkte": [
+        { "art": "besser", "text": "Ein entferntes Foto holst du mit „Rückgängig“ samt Bildtext zurück, solange das Ereignis offen ist." },
+        { "art": "neu", "text": "„Auf den PC holen“ im Menü zeigt dir Schritt für Schritt, wie deine Reise vom Handy auf den PC kommt." },
+        { "art": "besser", "text": "Fotos holst du nicht mehr doppelt, und ein angetipptes Foto verschiebst du in ein anderes Ereignis." },
+        { "art": "besser", "text": "Übernimmst du Infos zum Ort, füllt Imagicruise leere Felder für Titel und Ort gleich mit aus." },
+        { "art": "besser", "text": "Viele Knöpfe und Meldungen sind verständlicher, und „Überspringen“ beendet den Rundgang ganz." }
+      ]
+    },
+    {
+      "version": "0.1.219",
+      "datum": "2026-12-09",
+      "punkte": [
+        { "art": "neu", "text": "Im Studio am PC wählst du Fotos und Videos direkt aus deinem Imagicoll-Katalog, gesprungen zu den Tagen der Reise und mit deinen Sternen." }
+      ]
+    },
+    {
+      "version": "0.1.209",
+      "datum": "2026-12-09",
+      "punkte": [
+        { "art": "neu", "text": "Im Studio am PC schickt die KI-Hilfe die Frage auf Wunsch direkt an Claude, wenn du einen eigenen Claude-Schlüssel einträgst." },
+        { "art": "neu", "text": "Mit ffmpeg wandelt das Studio am PC Videos schneller um, behält beim Zeitraffer und bei der Zeitlupe den Ton und öffnet auch Videos, die der Browser nicht lesen kann." }
+      ]
+    },
+    {
+      "version": "0.1.205",
+      "datum": "2026-12-09",
+      "punkte": [
+        { "art": "neu", "text": "Aus deiner Reise wird jetzt ein gedrucktes Fotobuch bei CEWE: unter „Fertigstellen“ auf „Fotobuch gestalten“ tippen." },
+        { "art": "neu", "text": "Format, Einband und Papier wählst du selbst, jeder Tag wird ein Kapitel, und Fotos lässt du mit einem Tipp weg." },
+        { "art": "neu", "text": "Imagicruise speichert zwei PDFs, Inhalt und Umschlag, die du bei cewe.de hochlädst." }
+      ]
+    },
+    {
+      "version": "0.1.202",
+      "datum": "2026-12-09",
+      "punkte": [
+        { "art": "neu", "text": "Den Reisebericht schützt du jetzt mit einem Passwort: Texte, Fotos, Videos und Karte sind dann verschlüsselt und nur mit dem Passwort zu lesen." },
+        { "art": "neu", "text": "Das Passwort trägst du unter „Fertigstellen“ ein, Groß- und Kleinschreibung und Leerzeichen sind beim Eingeben egal." }
+      ]
+    },
+    {
+      "version": "0.1.196",
+      "datum": "2026-12-08",
+      "punkte": [
+        { "art": "neu", "text": "Am PC steht alles in einer Leiste links: deine Reisen, die Tage der offenen Reise, Karte, Fertigstellen und Einstellungen." },
+        { "art": "neu", "text": "Oben am PC suchst du Reisen und Ereignisse, Strg+K springt in die Suche und Strg+B macht die Leiste schmal." },
+        { "art": "neu", "text": "Ein Rechtsklick auf eine Reise oder ein Ereignis zeigt, was du damit tun kannst." }
+      ]
+    },
+    {
+      "version": "0.1.191",
+      "datum": "2026-12-08",
+      "punkte": [
+        { "art": "neu", "text": "Imagicruise lässt sich am PC bald mit einem Installationsprogramm einrichten, ganz ohne Python und andere Zusatzprogramme." }
+      ]
+    },
+    {
+      "version": "0.1.182",
+      "datum": "2026-12-08",
+      "punkte": [
+        { "art": "besser", "text": "Beim Statusbild bleibt das Bild beim Wechsel der Themen an seinem Platz, Vorlagen, Farben, Schriften und Sticker wischst du seitlich durch." },
+        { "art": "besser", "text": "Die Themen beim Statusbild stehen jetzt in der Reihenfolge Vorlage, Fotos, Text, Stil, Sticker, am PC als Reiter." },
+        { "art": "besser", "text": "„Foto bearbeiten“ sieht aus wie in den anderen Imagicosmos-Apps: Übernehmen oben, Werkzeuge unten, lange auf das Foto drücken zeigt das Original." }
+      ]
+    },
+    {
+      "version": "0.1.179",
+      "datum": "2026-12-07",
+      "punkte": [
+        { "art": "besser", "text": "Beim Zuschneiden eines Videos zeigt die Leiste jetzt kleine Bilder aus dem Video, eine Marke für die gezeigte Stelle und Knöpfe zum Heranzoomen." }
+      ]
+    },
+    {
+      "version": "0.1.175",
+      "datum": "2026-12-07",
+      "punkte": [
+        { "art": "besser", "text": "Wer sich die Bedienung vorlesen lässt, hört jetzt auch, wenn über einem offenen Fenster etwas berechnet wird." }
+      ]
+    },
+    {
+      "version": "0.1.172",
+      "datum": "2026-12-07",
+      "punkte": [
+        { "art": "neu", "text": "Beim Statusbild setzt du jetzt auch Emoji als Sticker aufs Bild, zuletzt benutzte findest du unter „Zuletzt“." }
+      ]
+    },
+    {
+      "version": "0.1.168",
+      "datum": "2026-12-07",
+      "punkte": [
+        { "art": "neu", "text": "Beim Statusbild änderst du mit „Reihenfolge ändern“ die Reihenfolge der Fotos auch durch Antippen, nicht nur durch Ziehen." },
+        { "art": "besser", "text": "In der Fotoreihe des Statusbilds lässt sich auch über den Fotos seitlich wischen." }
+      ]
+    },
+    {
+      "version": "0.1.164",
+      "datum": "2026-12-05",
+      "punkte": [
+        { "art": "besser", "text": "Liest du Fotos für einen Tag mit Reiseplan ein, ordnest du alle Fotogruppen in einer Übersicht zu, statt jede einzeln gefragt zu werden." },
+        { "art": "besser", "text": "Bei Ausflügen genügt ein grober Ort, bei Shows, Restaurants und am Seetag zählt nur die Uhrzeit." },
+        { "art": "neu", "text": "Übrige Fotos kommen auf Wunsch in ein Ereignis „Freie Zeit“ statt je in ein eigenes." },
+        { "art": "neu", "text": "Weicht die Bordzeit von der Uhr deiner Fotos ab, stellst du den Unterschied beim Zuordnen ein." },
+        { "art": "besser", "text": "Beim Statusbild sagt „Ausblenden 🔒“ beim Logo jetzt, nach wie vielen Tagen es sich ausblenden lässt." }
+      ]
+    },
+    {
+      "version": "0.1.157",
+      "datum": "2026-12-04",
+      "punkte": [
+        { "art": "besser", "text": "Gibst du einen Tag mit mehreren Ereignissen an Imagiclique weiter, bekommt jedes Foto dort Titel und Text seines Ereignisses." }
+      ]
+    },
+    {
+      "version": "0.1.148",
+      "datum": "2026-12-03",
+      "punkte": [
+        { "art": "besser", "text": "„In Imagiclique gestalten“ gibt Titel, Text, Datum und Ort jetzt getrennt mit: In Imagiclique stehen sie gleich an der richtigen Stelle." },
+        { "art": "behoben", "text": "Beim Status eines Tages bekommt Imagiclique jetzt auch den Titel und Text der Gruppe mit." },
+        { "art": "besser", "text": "Hat ein Tag noch keinen eigenen Text, nimmt sein Statusbild Titel und Text der Ereignisse, deren Fotos darin sind." },
+        { "art": "behoben", "text": "Selbst geänderte Texte im Statusbild gehen jetzt auch so an Imagiclique." }
+      ]
+    },
+    {
+      "version": "0.1.139",
+      "datum": "2026-12-01",
+      "punkte": [
+        { "art": "neu", "text": "Bewertest du deine Fotos in Imagicoll, steht in der Fotoauswahl neben jedem Tag „★ Beste“: Ein Tipp wählt die besten Fotos dieses Tages." },
+        { "art": "neu", "text": "Mit „✓“ oben in der Fotoauswahl siehst du nur die Fotos, die du schon gewählt hast." }
+      ]
+    },
+    {
+      "version": "0.1.135",
+      "datum": "2026-12-01",
+      "punkte": [
+        { "art": "neu", "text": "Videos lassen sich nachträglich bearbeiten: Tippe am Video auf den Stift und ändere Anfang, Ende oder Tempo." },
+        { "art": "neu", "text": "Beim Zuschneiden sicherst du ein paar Sekunden davor und danach mit, so kannst du ein Video später auch wieder verlängern." },
+        { "art": "neu", "text": "„▶ Ausschnitt ansehen“ spielt beim Zuschneiden den gewählten Ausschnitt ab, im gewählten Tempo." },
+        { "art": "besser", "text": "Die Leiste zum Zuschneiden ist schmaler und lässt mehr Platz für das Bild." }
+      ]
+    },
+    {
+      "version": "0.1.125",
+      "datum": "2026-11-30",
+      "punkte": [
+        { "art": "neu", "text": "Im Menü ⋮ steht jetzt „Neuigkeiten“: Hier siehst du, was in jeder Fassung dazugekommen ist." }
+      ]
+    },
+    {
+      "version": "0.1.122",
+      "datum": "2026-11-29",
+      "punkte": [
+        { "art": "neu", "text": "„Als Status teilen“ beginnt beim Tag mit der Fotoauswahl: Fotos zu Gruppen zusammenfassen, jede Gruppe gestalten und alle auf einmal senden." },
+        { "art": "neu", "text": "Hast du Imagicoll, siehst du die Sterne deiner Fotos schon in der Fotoauswahl und kannst die besten wählen." },
+        { "art": "neu", "text": "Lange drücken zeigt ein Foto groß, von dort lässt es sich in Imagicoll bewerten." },
+        { "art": "besser", "text": "Senden beim Tag geht schneller." }
+      ]
+    },
+    {
+      "version": "0.1.113",
+      "datum": "2026-11-28",
+      "punkte": [
+        { "art": "neu", "text": "„Als Status teilen“ ist neu gestaltet: Vorlage, Stil, Fotos, Text, Sticker und Teilen als Themen unter dem Bild." },
+        { "art": "neu", "text": "Eigene Texte nur fürs Statusbild, Schrift wählen und Text im Bild antippen." },
+        { "art": "neu", "text": "Rückgängig und Wiederholen beim Gestalten." },
+        { "art": "neu", "text": "Im Menü lässt sich die Größe der Knöpfe einstellen." }
+      ]
+    },
+    {
+      "version": "0.1.106",
+      "datum": "2026-11-27",
+      "punkte": [
+        { "art": "neu", "text": "Ganze Tage planen und nach dem Erleben abhaken." },
+        { "art": "neu", "text": "Kilometer und Ausgaben je Tag, mit Summen für die ganze Reise." },
+        { "art": "neu", "text": "Die Position eines Orts einfach auf der Karte antippen." },
+        { "art": "neu", "text": "Fotos begradigen, wärmer machen, mit Vignette versehen und die Einstellungen auf andere Fotos übertragen; Videos als Zeitlupe oder Zeitraffer." },
+        { "art": "besser", "text": "Videos mit Griffen auf einer Zeitleiste zuschneiden; das Statusbild merkt sich Vorlage, Fotos und Sticker je Ereignis und Tag." }
+      ]
+    },
+    {
+      "version": "0.1.93",
+      "datum": "2026-11-26",
+      "punkte": [
+        { "art": "neu", "text": "Reiseplan: Ereignisse als „geplant“ eintragen und mit „✓ Erlebt“ abhaken; Geplantes erscheint nicht im Reisebericht." },
+        { "art": "neu", "text": "Beim Abhaken legt Imagicruise nach Rückfrage passende Fotos dazu." },
+        { "art": "neu", "text": "Antworten der KI-App per Teilen direkt zurückgeben." },
+        { "art": "neu", "text": "Im Statusbild Fotos frei anordnen (Sofortbild, Pinwand, Album) und Sticker wie Fotos bewegen." }
+      ]
+    }
+  ]
+}
